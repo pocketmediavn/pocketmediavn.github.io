@@ -2,8 +2,10 @@ import caseBrandingImg from '../assets/media/case-branding.png';
 import caseTiktokImg from '../assets/media/case-tiktok.png';
 import caseTvcImg from '../assets/media/case-tvc.png';
 import caseWebsiteImg from '../assets/media/case-website.png';
-import djiPocketImg from '../assets/media/dji-pocket-3.png';
-import heroProductionImg from '../assets/media/hero-production.png';
+import heroStage01Img from '../assets/media/hero-stage-01.png';
+import heroStage02Img from '../assets/media/hero-stage-02.png';
+import heroStage03Img from '../assets/media/hero-stage-03.png';
+import heroStage04Img from '../assets/media/hero-stage-04.png';
 import reel1Img from '../assets/media/reel-1.png';
 import reel2Img from '../assets/media/reel-2.png';
 import reel3Img from '../assets/media/reel-3.png';
@@ -201,8 +203,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     headlineOutline: 'THƯƠNG HIỆU.',
     description:
       'Pocket Media đồng hành cùng doanh nghiệp từ chiến lược Branding, Plan Marketing đa kênh đến sản xuất TVC, TikTok Viral và Website tối ưu chuyển đổi.',
-    image: heroProductionImg,
-    imageAlt: 'Hệ thống máy quay điện ảnh Pocket Media với ánh sáng rim cam-vàng',
+    image: heroStage01Img,
+    imageAlt: 'Mô hình studio 3D Pocket Media cùng biểu tượng khẩu độ, clapperboard và ánh sáng cam-vàng',
     floatingCards: HERO_FLOATING_CARDS,
   },
   {
@@ -214,8 +216,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     headlineOutline: 'NHỊP CẢM XÚC.',
     description:
       'TVC thương mại, Brand Film và Event Recap được dàn dựng sắc nét với ngôn ngữ thị giác hiện đại, ánh sáng điện ảnh và màu sắc chuẩn bản sắc thương hiệu.',
-    image: caseTvcImg,
-    imageAlt: 'Monitor đạo diễn và hệ thống đèn trường quay Pocket Media',
+    image: heroStage02Img,
+    imageAlt: 'Máy quay điện ảnh 3D Pocket Media cùng clapperboard và dải sáng cam-vàng',
     floatingCards: HERO_FLOATING_CARDS,
   },
   {
@@ -227,8 +229,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     headlineOutline: 'TIKTOK VIRAL.',
     description:
       'Kịch bản hook 3 giây sắc bén, nhịp cắt dựng giàu năng lượng và hệ thống phân phối nội dung giúp thương hiệu tăng trưởng lượt xem tự nhiên bền vững.',
-    image: caseTiktokImg,
-    imageAlt: 'Chuỗi khung hình dọc TikTok Viral và biểu đồ sóng âm Pocket Media',
+    image: heroStage03Img,
+    imageAlt: 'Điện thoại trình chiếu video dọc TikTok Viral 3D cùng vòng sáng cam-vàng Pocket Media',
     floatingCards: HERO_FLOATING_CARDS,
   },
   {
@@ -240,8 +242,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     headlineOutline: 'MỌI KHOẢNH KHẮC.',
     description:
       'Dịch vụ cho thuê DJI Osmo Pocket 3 Creator Combo kèm DJI Mic 2, ND filter và pin mở rộng — kiểm tra kỹ thuật chuẩn studio, thủ tục nhận máy siêu gọn.',
-    image: djiPocketImg,
-    imageAlt: 'DJI Osmo Pocket 3 Creator Combo và phụ kiện tại Pocket Media',
+    image: heroStage04Img,
+    imageAlt: 'Gimbal DJI Osmo Pocket 3 3D cùng DJI Mic 2 và ND Filter tại Pocket Media',
     floatingCards: HERO_FLOATING_CARDS,
   },
 ];
@@ -251,7 +253,7 @@ export const SHOWREEL_PREVIEW: PreviewModalPayload = {
   title: 'Pocket Media Showreel 2025 — Vision in Motion',
   subtitle: 'Tổng hợp dự án TVC, Brand Film, TikTok Viral & Digital Flagship',
   category: 'SHOWREEL TỔNG HỢP',
-  image: heroProductionImg,
+  image: heroStage01Img,
   description:
     'Tuyển tập các khung hình ấn tượng nhất do đội ngũ Pocket Media trực tiếp lên ý tưởng, bấm máy và hậu kỳ trong 12 tháng qua — từ chiến dịch ra mắt sản phẩm F&B, thời trang streetwear đến phim doanh nghiệp chuẩn điện ảnh.',
   metrics: ['45+ Chiến dịch hoàn tất', '28M+ Lượt xem tự nhiên', '96% Khách hàng tái ký'],

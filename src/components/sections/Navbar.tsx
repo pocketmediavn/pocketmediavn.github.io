@@ -1,4 +1,4 @@
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { ContactModalPayload, NavItem } from '../../data/siteContent';
 import { LiquidGlassCard } from '../ui/LiquidGlassCard';
@@ -43,9 +43,9 @@ export function Navbar({ navItems, onOpenContact }: NavbarProps) {
       <div className="pointer-events-auto mx-auto max-w-7xl">
         <LiquidGlassCard
           as="nav"
-          variant="regular"
+          variant="flat"
           ariaLabel="Điều hướng chính"
-          className="rounded-full"
+          className="lg-flat-nav rounded-full"
           contentClassName="flex items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-6 sm:py-2.5"
         >
           <a
@@ -82,10 +82,10 @@ export function Navbar({ navItems, onOpenContact }: NavbarProps) {
             <button
               type="button"
               onClick={handleOpenConsult}
-              className="bg-brand-gradient inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-4 text-xs font-bold tracking-wide whitespace-nowrap text-[#050505] transition-[filter,transform] hover:brightness-110 active:scale-[0.97] sm:px-5 sm:text-sm"
+              className="bg-warm-amber-gradient inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-4 text-xs font-bold tracking-wide whitespace-nowrap text-[#050505] shadow-none transition-[filter,transform] hover:brightness-110 active:scale-[0.97] sm:px-5 sm:text-sm"
             >
               <span>Nhận tư vấn</span>
-              <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </button>
 
             <button
@@ -109,8 +109,8 @@ export function Navbar({ navItems, onOpenContact }: NavbarProps) {
           <div id="mobile-nav-drawer" className="mt-2.5 lg:hidden">
             <LiquidGlassCard
               as="div"
-              variant="regular"
-              className="rounded-3xl"
+              variant="flat"
+              className="lg-flat-nav rounded-3xl"
               contentClassName="flex flex-col gap-1.5 p-3"
             >
               {navItems.map((item) => (
@@ -127,7 +127,7 @@ export function Navbar({ navItems, onOpenContact }: NavbarProps) {
               <button
                 type="button"
                 onClick={handleOpenConsult}
-                className="bg-brand-gradient mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-4 text-sm font-bold text-[#050505] transition-[filter] hover:brightness-110"
+                className="bg-warm-amber-gradient mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-4 text-sm font-bold text-[#050505] shadow-none transition-[filter] hover:brightness-110"
               >
                 <span>Nhận tư vấn ngay</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

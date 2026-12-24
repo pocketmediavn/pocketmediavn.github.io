@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 export interface LiquidGlassCardProps {
   as?: 'div' | 'nav' | 'button' | 'a' | 'article' | 'section';
-  variant?: 'regular' | 'clear' | 'accent';
+  variant?: 'regular' | 'clear' | 'accent' | 'flat';
   className?: string;
   contentClassName?: string;
   refraction?: number;
@@ -55,6 +55,70 @@ export function LiquidGlassCard({
     'data-glass-disabled': isGlassDisabled ? 'true' : 'false',
     'data-glass-variant': variant,
   };
+
+  if (variant === 'flat') {
+    const flatShellClass = `lg-rim-shell lg-flat-shell ${isGlassDisabled ? 'bg-[var(--lg-glass-thick)]' : ''} ${className} ${contentClassName}`.trim();
+
+    if (as === 'button') {
+      return (
+        <button
+          type={type}
+          onClick={onClick}
+          disabled={nativeDisabled}
+          className={flatShellClass}
+          aria-label={ariaLabel}
+          {...dataAttrs}
+        >
+          {children}
+        </button>
+      );
+    }
+
+    if (as === 'a') {
+      return (
+        <a
+          href={nativeDisabled ? undefined : href}
+          onClick={nativeDisabled ? undefined : onClick}
+          aria-disabled={nativeDisabled || undefined}
+          className={flatShellClass}
+          aria-label={ariaLabel}
+          {...dataAttrs}
+        >
+          {children}
+        </a>
+      );
+    }
+
+    if (as === 'nav') {
+      return (
+        <nav className={flatShellClass} aria-label={ariaLabel} {...dataAttrs}>
+          {children}
+        </nav>
+      );
+    }
+
+    if (as === 'article') {
+      return (
+        <article className={flatShellClass} aria-label={ariaLabel} {...dataAttrs}>
+          {children}
+        </article>
+      );
+    }
+
+    if (as === 'section') {
+      return (
+        <section className={flatShellClass} aria-label={ariaLabel} {...dataAttrs}>
+          {children}
+        </section>
+      );
+    }
+
+    return (
+      <div className={flatShellClass} aria-label={ariaLabel} {...dataAttrs}>
+        {children}
+      </div>
+    );
+  }
 
   if (as === 'button') {
     return (
