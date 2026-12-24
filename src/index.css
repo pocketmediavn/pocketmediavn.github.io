@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #050505;
+  --color-surface-card: #0E0E11;
+  --color-surface-elevated: #141418;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-brand-hover: rgba(255, 85, 0, 0.48);
+  --color-brand-primary: #FF5500;
+  --color-brand-start: #FF4D00;
+  --color-brand-mid: #FF7A00;
+  --color-brand-end: #FFB800;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #71717A;
+  --font-display: "Barlow Condensed", "Oswald", sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --lg-glass: rgba(20, 20, 24, 0.68);
+  --lg-glass-thick: rgba(18, 18, 22, 0.94);
+  --lg-rim-1: rgba(255, 255, 255, 0.36);
+  --lg-rim-2: rgba(255, 122, 0, 0.14);
+  --lg-rim-3: rgba(255, 184, 0, 0.24);
+  --lg-sheen: 0.14;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #050505;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  section[id] {
+    scroll-margin-top: 7rem;
+  }
+
+  ::selection {
+    background-color: #FF5500;
+    color: #050505;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FFB800;
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #232329;
+    border-radius: 9999px;
+    border: 2px solid #050505;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FF5500;
+  }
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, #FF4D00 0%, #FF7A00 50%, #FFB800 100%);
+}
+
+@utility text-brand-gradient {
+  background-image: linear-gradient(135deg, #FF4D00 0%, #FF7A00 50%, #FFB800 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-outline {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+  color: transparent;
+}
+
+@utility text-outline-brand {
+  -webkit-text-stroke: 1.5px #FF7A00;
+  color: transparent;
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  .card-surface {
+    background-color: #0E0E11;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card-surface:hover {
+    background-color: #141418;
+    border-color: rgba(255, 85, 0, 0.48);
+  }
+
+  /* Liquid Glass wrapper — directional bevel rim & specular sheen */
+  .lg-rim-shell {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--lg-glass);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow:
+      0 12px 36px rgba(0, 0, 0, 0.55),
+      inset 0 0.5px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .lg-rim-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      var(--lg-rim-1) 0%,
+      var(--lg-rim-2) 45%,
+      var(--lg-rim-3) 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  .lg-rim-shell::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, var(--lg-sheen)) 0%,
+      rgba(255, 255, 255, 0.03) 34%,
+      transparent 62%
+    );
+  }
+
+  [data-glass-disabled="true"].lg-rim-shell {
+    background-color: var(--lg-glass-thick) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  [data-glass-disabled="true"].lg-rim-shell::after {
+    display: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lg-rim-shell {
+    background-color: var(--lg-glass-thick) !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .lg-rim-shell {
+    background-color: var(--lg-glass-thick) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .lg-rim-shell::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

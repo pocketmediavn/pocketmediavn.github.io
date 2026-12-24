@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="pmGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF4D00" />
+      <stop offset="50%" stop-color="#FF7A00" />
+      <stop offset="100%" stop-color="#FFB800" />
+    </linearGradient>
+    <linearGradient id="pmStreak" x1="4" y1="32" x2="26" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF4D00" stop-opacity="0" />
+      <stop offset="100%" stop-color="#FFB800" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#050505" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="url(#pmGrad)" stroke-opacity="0.35" stroke-width="1.5" />
+  <!-- Motion streaks -->
+  <rect x="6" y="21" width="14" height="3.2" rx="1.6" fill="url(#pmStreak)" />
+  <rect x="3" y="30.4" width="16" height="3.2" rx="1.6" fill="url(#pmStreak)" />
+  <rect x="8" y="39.8" width="12" height="3.2" rx="1.6" fill="url(#pmStreak)" />
+  <!-- 6-blade camera aperture ring -->
+  <g transform="translate(36 32)">
+    <circle cx="0" cy="0" r="18" stroke="url(#pmGrad)" stroke-width="2.6" />
+    <path d="M0 -14.5 L8.5 -3.5 L1.5 -3.5 Z" fill="url(#pmGrad)" />
+    <path d="M0 -14.5 L8.5 -3.5 L1.5 -3.5 Z" fill="url(#pmGrad)" transform="rotate(60)" />
+    <path d="M0 -14.5 L8.5 -3.5 L1.5 -3.5 Z" fill="url(#pmGrad)" transform="rotate(120)" />
+    <path d="M0 -14.5 L8.5 -3.5 L1.5 -3.5 Z" fill="url(#pmGrad)" transform="rotate(180)" />
+    <path d="M0 -14.5 L8.5 -3.5 L1.5 -3.5 Z" fill="url(#pmGrad)" transform="rotate(240)" />
+    <path d="M0 -14.5 L8.5 -3.5 L1.5 -3.5 Z" fill="url(#pmGrad)" transform="rotate(300)" />
+    <circle cx="0" cy="0" r="4.2" fill="#050505" stroke="url(#pmGrad)" stroke-width="1.6" />
+  </g>
+</svg>
