@@ -75,7 +75,7 @@ export function ServicesSection({ services, onOpenContact }: ServicesSectionProp
 
   return (
     <section
-      id="dich-vu"
+      id="services"
       ref={sectionRef}
       className="relative scroll-mt-28 bg-[#050505] py-20 sm:py-24 lg:py-28"
     >

@@ -1,34 +1,29 @@
 import { useCallback, useEffect, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ContactModal } from './components/modals/ContactModal';
 import { PreviewModal } from './components/modals/PreviewModal';
+import { ScrollToTop } from './components/routing/ScrollToTop';
 import { CtaFooterSection } from './components/sections/CtaFooterSection';
-import { DjiSpotlightSection } from './components/sections/DjiSpotlightSection';
-import { HeroSection } from './components/sections/HeroSection';
-import { MarqueeRibbon } from './components/sections/MarqueeRibbon';
 import { Navbar } from './components/sections/Navbar';
-import { PortfolioSection } from './components/sections/PortfolioSection';
-import { ProcessSection } from './components/sections/ProcessSection';
-import { ServicesSection } from './components/sections/ServicesSection';
 import type { ContactModalPayload, PreviewModalPayload } from './data/siteContent';
 import {
-  CASE_STUDIES,
   CONTACT_CHANNELS,
-  CORE_VALUES,
-  DJI_RENTAL_PACKAGES,
-  DJI_SPEC_BADGES,
   FOOTER_DATA,
-  HERO_SLIDES,
-  MARQUEE_ITEMS,
   NAV_ITEMS,
-  POCKET_REELS,
-  PORTFOLIO_CATEGORIES,
-  PROCESS_STEPS,
-  SERVICES,
-  SHOWREEL_PREVIEW,
 } from './data/siteContent';
 import { ScrollTrigger } from './lib/gsap';
+import { AboutPage } from './pages/AboutPage';
+import { DjiRentalPage } from './pages/DjiRentalPage';
+import { HomePage } from './pages/HomePage';
 
-export function App() {
+const ROUTE_TITLES: Record<string, string> = {
+  '/': 'Pocket Media — Creative Marketing Agency, Video Production & Thuê DJI Osmo Pocket 3',
+  '/thue-dji-pocket': 'Thuê DJI Osmo Pocket 3 Creator Combo | Pocket Media TP.HCM',
+  '/gioi-thieu': 'Giới thiệu & Đội ngũ Sáng lập | Pocket Media',
+};
+
+function AppShell() {
+  const { pathname } = useLocation();
   const [contactPayload, setContactPayload] = useState<ContactModalPayload | null>(null);
   const [previewPayload, setPreviewPayload] = useState<PreviewModalPayload | null>(null);
 
@@ -49,6 +44,10 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    document.title = ROUTE_TITLES[pathname] ?? ROUTE_TITLES['/'];
+  }, [pathname]);
+
+  useEffect(() => {
     let active = true;
     if (document.fonts?.ready) {
       void document.fonts.ready.then(() => {
@@ -64,40 +63,38 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#050505] text-white">
+      <ScrollToTop />
       <Navbar navItems={NAV_ITEMS} onOpenContact={handleOpenContact} />
 
       <main>
-        <HeroSection
-          slides={HERO_SLIDES}
-          showreel={SHOWREEL_PREVIEW}
-          onOpenContact={handleOpenContact}
-          onOpenPreview={handleOpenPreview}
-        />
-
-        <MarqueeRibbon items={MARQUEE_ITEMS} />
-
-        <ServicesSection services={SERVICES} onOpenContact={handleOpenContact} />
-
-        <PortfolioSection
-          categories={PORTFOLIO_CATEGORIES}
-          caseStudies={CASE_STUDIES}
-          reels={POCKET_REELS}
-          onOpenPreview={handleOpenPreview}
-        />
-
-        <DjiSpotlightSection
-          specBadges={DJI_SPEC_BADGES}
-          packages={DJI_RENTAL_PACKAGES}
-          onOpenContact={handleOpenContact}
-        />
-
-        <ProcessSection coreValues={CORE_VALUES} steps={PROCESS_STEPS} />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <HomePage
+                onOpenContact={handleOpenContact}
+                onOpenPreview={handleOpenPreview}
+              />
+            }
+          />
+          <Route
+            path="/thue-dji-pocket"
+            element={<DjiRentalPage onOpenContact={handleOpenContact} />}
+          />
+          <Route
+            path="/gioi-thieu"
+            element={<AboutPage onOpenContact={handleOpenContact} />}
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
       <CtaFooterSection
+        key={pathname}
         contact={CONTACT_CHANNELS}
         footer={FOOTER_DATA}
         onOpenContact={handleOpenContact}
+        showCtaBanner={pathname === '/'}
       />
 
       <PreviewModal
@@ -112,6 +109,14 @@ export function App() {
         onClose={handleCloseContact}
       />
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   );
 }
 

@@ -161,7 +161,7 @@ function ContactModalInner({
               value={customerName}
               onChange={(event) => setCustomerName(event.target.value)}
               placeholder="Tên của bạn"
-              className="min-h-[44px] w-full rounded-xl border border-white/12 bg-[#050505] px-3 text-sm text-white placeholder:text-zinc-500 focus:border-[#FF7A00] focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-white/12 bg-[#050505] px-3 text-sm text-white placeholder:text-zinc-400 focus:border-[#FF7A00] focus:outline-none"
             />
           </div>
 
@@ -178,7 +178,7 @@ function ContactModalInner({
               value={phoneNumber}
               onChange={(event) => setPhoneNumber(event.target.value)}
               placeholder="09xx xxx xxx"
-              className="tnum min-h-[44px] w-full rounded-xl border border-white/12 bg-[#050505] px-3 text-sm text-white placeholder:text-zinc-500 focus:border-[#FF7A00] focus:outline-none"
+              className="tnum min-h-[44px] w-full rounded-xl border border-white/12 bg-[#050505] px-3 text-sm text-white placeholder:text-zinc-400 focus:border-[#FF7A00] focus:outline-none"
             />
           </div>
 
@@ -201,7 +201,7 @@ function ContactModalInner({
                   ? 'VD: 20/06 – 22/06'
                   : 'VD: Tháng này'
               }
-              className="min-h-[44px] w-full rounded-xl border border-white/12 bg-[#050505] px-3 text-sm text-white placeholder:text-zinc-500 focus:border-[#FF7A00] focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-white/12 bg-[#050505] px-3 text-sm text-white placeholder:text-zinc-400 focus:border-[#FF7A00] focus:outline-none"
             />
           </div>
         </div>
@@ -227,7 +227,7 @@ function ContactModalInner({
               setMessage(event.target.value);
               if (copyStatus !== 'idle') setCopyStatus('idle');
             }}
-            className="w-full resize-y rounded-2xl border border-white/12 bg-[#050505] p-3.5 text-sm leading-relaxed text-white placeholder:text-zinc-500 focus:border-[#FF7A00] focus:outline-none"
+            className="w-full resize-y rounded-2xl border border-white/12 bg-[#050505] p-3.5 text-sm leading-relaxed text-white placeholder:text-zinc-400 focus:border-[#FF7A00] focus:outline-none"
           />
         </div>
 

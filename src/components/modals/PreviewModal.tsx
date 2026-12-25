@@ -1,6 +1,8 @@
 import { ArrowUpRight, CheckCircle2, ExternalLink, Film, Play, X } from 'lucide-react';
 import { useEffect, useId, useRef } from 'react';
+import { availableVideos } from 'virtual:available-videos';
 import type { ContactModalPayload, PreviewModalPayload } from '../../data/siteContent';
+import { VideoShowcase } from '../ui/VideoShowcase';
 
 export interface PreviewModalProps {
   payload: PreviewModalPayload | null;
@@ -55,6 +57,16 @@ export function PreviewModal({ payload, onClose, onRequestSimilar }: PreviewModa
       : payload.kind === 'reel'
         ? '#POCKETREELS 9:16'
         : 'CASE STUDY';
+
+  const normalizedVideoUrl = payload.videoUrl
+    ? payload.videoUrl.trim().replace(/^\.\//, '/')
+    : '';
+  const hasLiveVideo = Boolean(
+    normalizedVideoUrl &&
+      availableVideos.includes(
+        normalizedVideoUrl.startsWith('/') ? normalizedVideoUrl : `/${normalizedVideoUrl}`,
+      ),
+  );
 
   const handleRequestSimilar = () => {
     const similarPayload: ContactModalPayload = {
@@ -117,67 +129,30 @@ export function PreviewModal({ payload, onClose, onRequestSimilar }: PreviewModa
           {/* Media Stage */}
           <div className={isReel ? 'flex justify-center md:col-span-5' : 'w-full'}>
             <div
-              className={`relative overflow-hidden rounded-2xl border border-white/10 bg-[#050505] ${
-                isReel ? 'aspect-[9/16] w-full max-w-[300px]' : 'aspect-video w-full'
-              }`}
+              className={`relative w-full ${isReel ? 'max-w-[300px]' : ''}`}
             >
-              {payload.videoUrl ? (
-                <video
-                  controls
-                  playsInline
-                  poster={payload.image}
-                  src={payload.videoUrl}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <>
-                  <img
-                    src={payload.image}
-                    alt={payload.title}
-                    className="h-full w-full object-cover object-center"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/75 via-transparent to-[#050505]/45"
-                  />
+              <VideoShowcase
+                src={payload.videoUrl}
+                poster={payload.image}
+                posterAlt={payload.title}
+                title={payload.title}
+                badgeLabel={isReel ? '9:16 MASTER CUT' : '4K STUDIO PREVIEW'}
+                aspectClass={isReel ? 'aspect-[9/16]' : 'aspect-video'}
+                showCaption={false}
+                className="w-full"
+              />
 
-                  {/* Studio HUD Corner Framing */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t-2 border-l-2 border-[#FFB800]/75"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-3 right-3 h-4 w-4 border-t-2 border-r-2 border-[#FFB800]/75"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b-2 border-l-2 border-[#FFB800]/75"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-3 bottom-3 h-4 w-4 border-r-2 border-b-2 border-[#FFB800]/75"
-                  />
-
-                  {/* Studio REC / Preview Pill */}
-                  <div className="absolute top-4 left-5 flex items-center gap-2 rounded-full border border-white/15 bg-[#050505]/80 px-3 py-1 text-[11px] font-semibold tracking-wider text-zinc-200 uppercase">
-                    <span className="h-2 w-2 rounded-full bg-[#FF5500]" aria-hidden="true" />
-                    <span>{isReel ? '9:16 MASTER CUT' : '4K STUDIO PREVIEW'}</span>
-                  </div>
-
-                  {payload.externalUrl ? (
-                    <a
-                      href={payload.externalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-brand-gradient absolute right-4 bottom-4 inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-xs font-bold text-[#050505] shadow-lg transition-transform hover:brightness-110"
-                    >
-                      <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                      <span>Xem bản gốc</span>
-                    </a>
-                  ) : null}
-                </>
-              )}
+              {!hasLiveVideo && payload.externalUrl ? (
+                <a
+                  href={payload.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-brand-gradient absolute right-4 bottom-4 inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-xs font-bold text-[#050505] shadow-lg transition-transform hover:brightness-110"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                  <span>Xem bản gốc</span>
+                </a>
+              ) : null}
             </div>
           </div>
 

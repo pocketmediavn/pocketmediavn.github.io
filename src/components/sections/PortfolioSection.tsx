@@ -1,5 +1,6 @@
 import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, Play, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { availableVideos } from 'virtual:available-videos';
 import type {
   CaseStudyItem,
   PocketReelItem,
@@ -8,6 +9,7 @@ import type {
 } from '../../data/siteContent';
 import { gsap, ScrollTrigger, useGSAP } from '../../lib/gsap';
 import { ApertureMotif } from '../ui/ApertureMotif';
+import { VideoShowcase } from '../ui/VideoShowcase';
 
 export interface PortfolioSectionProps {
   categories: PortfolioCategory[];
@@ -187,7 +189,7 @@ export function PortfolioSection({
 
   return (
     <section
-      id="du-an"
+      id="portfolio"
       ref={sectionRef}
       className="relative scroll-mt-28 border-t border-white/8 bg-[#050505] py-20 sm:py-28"
     >
@@ -239,44 +241,63 @@ export function PortfolioSection({
 
         {/* Landscape 16:10 Case Study Grid */}
         <div className="portfolio-cases-grid mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {filteredStudies.map((item) => (
-            <article
-              key={item.id}
-              className="portfolio-case-card card-surface group flex flex-col overflow-hidden rounded-3xl"
-            >
-              {/* 16:10 Thumbnail */}
-              <button
-                type="button"
-                onClick={() => openCaseStudyPreview(item)}
-                aria-label={`Xem chi tiết dự án ${item.title}`}
-                className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden bg-[#141418] text-left"
-              >
-                <img
-                  src={item.thumbnail}
-                  alt={item.thumbnailAlt}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E0E11] via-[#0E0E11]/15 to-transparent"
-                />
-                <div className="absolute top-4 left-4 flex items-center gap-2">
-                  <span className="rounded-full border border-[#FF7A00]/40 bg-[#050505]/85 px-3 py-1 text-[11px] font-bold tracking-wider text-[#FFB800] uppercase">
-                    {item.category}
-                  </span>
-                  <span className="tnum rounded-full border border-white/12 bg-[#050505]/80 px-2.5 py-1 text-[11px] font-semibold text-zinc-300">
-                    {item.year}
-                  </span>
-                </div>
+          {filteredStudies.map((item) => {
+            const normalizedVideoUrl = item.videoUrl
+              ? item.videoUrl.trim().replace(/^\.\//, '/')
+              : '';
+            const hasLiveVideo = Boolean(
+              normalizedVideoUrl &&
+                availableVideos.includes(
+                  normalizedVideoUrl.startsWith('/')
+                    ? normalizedVideoUrl
+                    : `/${normalizedVideoUrl}`,
+                ),
+            );
 
-                <span
-                  aria-hidden="true"
-                  className="bg-brand-gradient absolute right-4 bottom-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-[#050505] opacity-90 shadow-lg transition-transform duration-300 group-hover:scale-105"
-                >
-                  <Play className="h-4 w-4 fill-current" />
-                </span>
-              </button>
+            return (
+              <article
+                key={item.id}
+                className="portfolio-case-card card-surface group flex flex-col overflow-hidden rounded-3xl"
+              >
+                {/* 16:10 Thumbnail / Video Stage */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141418]">
+                  <VideoShowcase
+                    src={item.videoUrl}
+                    poster={item.thumbnail}
+                    posterAlt={item.thumbnailAlt}
+                    title={item.title}
+                    aspectClass="aspect-[16/10]"
+                    showHud={false}
+                    showCaption={false}
+                    framed={false}
+                    className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+
+                  <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2">
+                    <span className="rounded-full border border-[#FF7A00]/40 bg-[#050505]/85 px-3 py-1 text-[11px] font-bold tracking-wider text-[#FFB800] uppercase">
+                      {item.category}
+                    </span>
+                    <span className="tnum rounded-full border border-white/12 bg-[#050505]/80 px-2.5 py-1 text-[11px] font-semibold text-zinc-300">
+                      {item.year}
+                    </span>
+                  </div>
+
+                  {!hasLiveVideo && (
+                    <button
+                      type="button"
+                      onClick={() => openCaseStudyPreview(item)}
+                      aria-label={`Xem chi tiết dự án ${item.title}`}
+                      className="absolute inset-0 cursor-pointer focus-visible:outline-none"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="bg-brand-gradient absolute right-4 bottom-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-[#050505] opacity-90 shadow-lg transition-transform duration-300 group-hover:scale-105"
+                      >
+                        <Play className="h-4 w-4 fill-current" />
+                      </span>
+                    </button>
+                  )}
+                </div>
 
               {/* Card Body */}
               <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
@@ -317,7 +338,8 @@ export function PortfolioSection({
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         {/* #POCKETREELS 9:16 Horizontal Showcase */}

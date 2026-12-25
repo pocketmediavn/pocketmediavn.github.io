@@ -1,6 +1,8 @@
 import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import type { ContactModalPayload, NavItem } from '../../data/siteContent';
+import { scrollToHashTarget, scrollToTopSmooth } from '../../lib/scroll';
 import { LiquidGlassCard } from '../ui/LiquidGlassCard';
 
 export interface NavbarProps {
@@ -15,8 +17,19 @@ const DEFAULT_CONSULTATION_PAYLOAD: ContactModalPayload = {
     'Xin chào Pocket Media, mình muốn nhận tư vấn về dịch vụ Branding / Video Production / Marketing.',
 };
 
+function parseInternalHref(href: string): { pathname: string; hash: string } {
+  const hashIdx = href.indexOf('#');
+  if (hashIdx === -1) {
+    return { pathname: href || '/', hash: '' };
+  }
+  const pathname = href.slice(0, hashIdx) || '/';
+  const hash = href.slice(hashIdx);
+  return { pathname, hash };
+}
+
 export function Navbar({ navItems, onOpenContact }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -29,13 +42,37 @@ export function Navbar({ navItems, onOpenContact }: NavbarProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileOpen]);
 
-  const handleNavClick = () => {
+  const handleInternalLinkClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
     setMobileOpen(false);
+    const { pathname: targetPath, hash: targetHash } = parseInternalHref(href);
+
+    if (location.pathname === targetPath && location.hash === targetHash) {
+      event.preventDefault();
+      if (targetHash) {
+        scrollToHashTarget(targetHash);
+      } else {
+        scrollToTopSmooth();
+      }
+    }
   };
 
   const handleOpenConsult = () => {
     setMobileOpen(false);
     onOpenContact(DEFAULT_CONSULTATION_PAYLOAD);
+  };
+
+  const isNavItemActive = (href: string) => {
+    const { pathname: targetPath, hash: targetHash } = parseInternalHref(href);
+    if (targetHash) {
+      return location.pathname === targetPath && location.hash === targetHash;
+    }
+    if (targetPath === '/') {
+      return location.pathname === '/' && !location.hash;
+    }
+    return location.pathname === targetPath;
   };
 
   return (
@@ -48,13 +85,13 @@ export function Navbar({ navItems, onOpenContact }: NavbarProps) {
           className="lg-flat-nav rounded-full"
           contentClassName="flex items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-6 sm:py-2.5"
         >
-          <a
-            href="#top"
-            onClick={handleNavClick}
+          <Link
+            to="/"
+            onClick={(event) => handleInternalLinkClick(event, '/')}
             className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full pr-1 text-white transition-opacity hover:opacity-90 sm:gap-2.5 sm:pr-2"
           >
             <img
-              src="./logo.png"
+              src={`${import.meta.env.BASE_URL}logo.avif`}
               alt="Pocket Media Logo"
               width={36}
               height={36}
@@ -63,19 +100,34 @@ export function Navbar({ navItems, onOpenContact }: NavbarProps) {
             <span className="font-display text-base font-extrabold tracking-wider whitespace-nowrap uppercase sm:text-xl">
               POCKET <span className="text-brand-gradient">MEDIA</span>
             </span>
-          </a>
+          </Link>
 
           <ul className="hidden items-center gap-1 lg:flex">
-            {navItems.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={item.href}
-                  className="inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-medium text-zinc-300 transition-colors hover:bg-white/8 hover:text-white"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {navItems.map((item) => {
+              const active = isNavItemActive(item.href);
+              return (
+                <li key={item.id}>
+                  <Link
+                    to={item.href}
+                    onClick={(event) => handleInternalLinkClick(event, item.href)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`relative inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-medium whitespace-nowrap transition-colors ${
+                      active
+                        ? 'bg-white/10 font-semibold text-white'
+                        : 'text-zinc-300 hover:bg-white/8 hover:text-white'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="bg-brand-gradient absolute bottom-1.5 left-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full"
+                      />
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="flex items-center gap-2">
@@ -113,17 +165,33 @@ export function Navbar({ navItems, onOpenContact }: NavbarProps) {
               className="lg-flat-nav rounded-3xl"
               contentClassName="flex flex-col gap-1.5 p-3"
             >
-              {navItems.map((item) => (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  onClick={handleNavClick}
-                  className="flex min-h-[44px] items-center justify-between rounded-2xl px-4 text-sm font-semibold text-zinc-200 transition-colors hover:bg-white/8 hover:text-white"
-                >
-                  <span>{item.label}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#FF7A00]" aria-hidden="true" />
-                </a>
-              ))}
+              {navItems.map((item) => {
+                const active = isNavItemActive(item.href);
+                return (
+                  <Link
+                    key={item.id}
+                    to={item.href}
+                    onClick={(event) => handleInternalLinkClick(event, item.href)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`flex min-h-[44px] items-center justify-between rounded-2xl px-4 text-sm font-semibold transition-colors ${
+                      active
+                        ? 'bg-white/12 text-white'
+                        : 'text-zinc-200 hover:bg-white/8 hover:text-white'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-full bg-[#FF7A00]"
+                        />
+                      )}
+                      <span>{item.label}</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-[#FF7A00]" aria-hidden="true" />
+                  </Link>
+                );
+              })}
               <button
                 type="button"
                 onClick={handleOpenConsult}
