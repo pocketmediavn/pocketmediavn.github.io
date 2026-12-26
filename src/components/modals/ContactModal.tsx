@@ -124,7 +124,7 @@ function ContactModalInner({
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-[#FF7A00]/35 bg-[#FF5500]/12 px-3 py-1 text-[11px] font-bold tracking-[0.16em] text-[#FFB800] uppercase">
               {payload.mode === 'dji-rental'
-                ? 'ĐẶT THUÊ DJI OSMO POCKET 3'
+                ? 'ĐẶT THUÊ DJI OSMO POCKET 4 PRO'
                 : 'TƯ VẤN DỰ ÁN & BÁO GIÁ'}
             </span>
             <h2

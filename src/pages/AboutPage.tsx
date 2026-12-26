@@ -263,7 +263,7 @@ export function AboutPage({ onOpenContact }: AboutPageProps) {
                     LEAN ALL-IN-ONE STUDIO
                   </span>
                   <span className="tnum rounded-full border border-white/15 bg-[#050505]/85 px-3 py-1 text-xs font-semibold text-zinc-200">
-                    TP.HCM • TOÀN QUỐC
+                    ĐỒNG NAI • TOÀN QUỐC
                   </span>
                 </div>
               </div>
@@ -284,7 +284,7 @@ export function AboutPage({ onOpenContact }: AboutPageProps) {
                       to="/thue-dji-pocket"
                       className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#FFB800] transition-colors hover:text-white"
                     >
-                      <span>Khám phá hệ sinh thái thuê DJI Pocket 3</span>
+                      <span>Khám phá hệ sinh thái thuê DJI Pocket 4 Pro</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </div>
@@ -450,7 +450,7 @@ export function AboutPage({ onOpenContact }: AboutPageProps) {
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
                   Trao đổi trực tiếp cùng đội ngũ sáng lập để nhận lộ trình Branding, Marketing Plan,
-                  quay dựng TikTok hoặc thuê DJI Osmo Pocket 3 cho chiến dịch sắp tới.
+                  quay dựng TikTok hoặc thuê DJI Osmo Pocket 4 Pro cho chiến dịch sắp tới.
                 </p>
               </div>
 
@@ -476,7 +476,7 @@ export function AboutPage({ onOpenContact }: AboutPageProps) {
                   to="/thue-dji-pocket"
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#FF7A00]/35 bg-[#FF5500]/10 px-5 text-sm font-semibold text-[#FFB800] transition-colors hover:bg-[#FF5500]/20"
                 >
-                  <span>Thuê DJI Pocket 3</span>
+                  <span>Thuê DJI Pocket 4 Pro</span>
                 </Link>
               </div>
             </div>

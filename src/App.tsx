@@ -17,8 +17,8 @@ import { DjiRentalPage } from './pages/DjiRentalPage';
 import { HomePage } from './pages/HomePage';
 
 const ROUTE_TITLES: Record<string, string> = {
-  '/': 'Pocket Media — Creative Marketing Agency, Video Production & Thuê DJI Osmo Pocket 3',
-  '/thue-dji-pocket': 'Thuê DJI Osmo Pocket 3 Creator Combo | Pocket Media TP.HCM',
+  '/': 'Pocket Media — Creative Marketing Agency, Video Production & Thuê DJI Osmo Pocket 4 Pro',
+  '/thue-dji-pocket': 'Thuê DJI Osmo Pocket 4 Pro Vlog Combo | Pocket Media Đồng Nai',
   '/gioi-thieu': 'Giới thiệu & Đội ngũ Sáng lập | Pocket Media',
 };
 

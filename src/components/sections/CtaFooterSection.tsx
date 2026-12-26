@@ -31,9 +31,9 @@ const REQUEST_OPTIONS = [
   'Chiến lược & Plan Marketing',
   'Quay TVC / Video & TikTok Viral',
   'Thiết kế Website Flagship',
-  'Thuê DJI Osmo Pocket 3 — Gói 1 Ngày Linh Hoạt',
-  'Thuê DJI Osmo Pocket 3 — Creator Combo Cuối Tuần',
-  'Thuê DJI Osmo Pocket 3 — Gói Production 7 Ngày',
+  'Thuê DJI Osmo Pocket 4 Pro — Gói 6 tiếng (150.000đ)',
+  'Thuê DJI Osmo Pocket 4 Pro — Gói 1 ngày / 24h (230.000đ)',
+  'Thuê DJI Osmo Pocket 4 Pro — Gói từ 3 ngày (210.000đ/ngày)',
 ] as const;
 
 function parseInternalHref(href: string): { pathname: string; hash: string } {
@@ -129,7 +129,7 @@ export function CtaFooterSection({
   };
 
   const handleOpenDetailedModal = () => {
-    const isDji = selectedService.includes('DJI Osmo Pocket 3');
+    const isDji = selectedService.includes('DJI Osmo Pocket 4 Pro');
     onOpenContact({
       mode: isDji ? 'dji-rental' : 'consultation',
       subjectLabel: selectedService,
@@ -177,7 +177,7 @@ export function CtaFooterSection({
                 </h2>
 
                 <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-                  Chọn dịch vụ hoặc gói thuê DJI Osmo Pocket 3 bên cạnh để tạo
+                  Chọn dịch vụ hoặc gói thuê DJI Osmo Pocket 4 Pro bên cạnh để tạo
                   nhanh bản brief mẫu. Bấm một chạm để sao chép yêu cầu và kết nối
                   trực tiếp qua Zalo, Messenger hoặc Hotline.
                 </p>
@@ -257,7 +257,7 @@ export function CtaFooterSection({
                       htmlFor="cta-service-select"
                       className="mb-1.5 block text-xs font-semibold tracking-wider text-zinc-300 uppercase"
                     >
-                      Dịch vụ hoặc Gói thuê DJI Pocket 3
+                      Dịch vụ hoặc Gói thuê DJI Pocket 4 Pro
                     </label>
                     <select
                       id="cta-service-select"
@@ -295,7 +295,7 @@ export function CtaFooterSection({
                         setNote(event.target.value);
                         if (toastState !== 'idle') setToastState('idle');
                       }}
-                      placeholder="Ví dụ: Cần quay chuỗi 8 video TikTok trong tháng này hoặc thuê Pocket 3 cuối tuần..."
+                      placeholder="Ví dụ: Cần quay chuỗi 8 video TikTok trong tháng này hoặc thuê Pocket 4 Pro cuối tuần..."
                       className="w-full resize-none rounded-xl border border-white/12 bg-[#050505] p-3.5 text-sm text-white placeholder:text-zinc-400 focus:border-[#FF7A00] focus:outline-none"
                     />
                   </div>
@@ -434,10 +434,23 @@ export function CtaFooterSection({
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-7 text-xs text-[#A1A1AA] sm:flex-row sm:items-center">
-            <p>{footer.copyright}</p>
+          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 text-xs text-[#A1A1AA] md:grid md:grid-cols-3 md:items-center">
+            <p className="text-center md:text-left">{footer.copyright}</p>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex justify-center">
+              <span className="group inline-flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.08)] bg-transparent px-3.5 py-1.5 text-[11px] font-medium tracking-wide transition-[border-color,background-color] duration-200 hover:border-[#FF7A00]/35 hover:bg-white/[0.02]">
+                <span
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF5500] transition-shadow duration-200 group-hover:shadow-[0_0_8px_#FF7A00]"
+                  aria-hidden="true"
+                />
+                <span className="text-[#71717A]">@ Developed by</span>
+                <span className="text-brand-gradient font-semibold transition-[filter] duration-200 group-hover:brightness-125">
+                  Phuc
+                </span>
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-3 md:justify-end">
               <a
                 href={contact.facebookUrl}
                 target="_blank"

@@ -54,13 +54,12 @@ export interface DjiRentalPageProps {
 }
 
 type AccessoryFilter = 'all' | 'included' | 'addon';
-type DeliveryPreference = 'studio' | 'hcm-express';
+type DeliveryPreference = 'studio' | 'dongnai-express';
 
 const DEFAULT_DAYS_BY_TIER: Record<string, number> = {
+  'tier-6h': 1,
   'tier-1day': 1,
-  'tier-weekend': 2,
   'tier-3plus': 3,
-  'tier-week': 7,
 };
 
 function renderSpecIcon(iconName: DjiSpecBadge['iconName']) {
@@ -107,10 +106,10 @@ export function DjiRentalPage({ onOpenContact }: DjiRentalPageProps) {
   const defaultTier =
     DJI_RENTAL_TIERS.find((tier) => tier.recommended) ?? DJI_RENTAL_TIERS[0];
   const [selectedTierId, setSelectedTierId] = useState<string>(
-    defaultTier?.id ?? 'tier-weekend',
+    defaultTier?.id ?? 'tier-1day',
   );
   const [rentalDays, setRentalDays] = useState<number>(
-    DEFAULT_DAYS_BY_TIER[defaultTier?.id ?? 'tier-weekend'] ?? 2,
+    DEFAULT_DAYS_BY_TIER[defaultTier?.id ?? 'tier-1day'] ?? 1,
   );
   const [pickupDate, setPickupDate] = useState<string>('');
   const [selectedAddonIds, setSelectedAddonIds] = useState<string[]>([]);
@@ -219,14 +218,18 @@ export function DjiRentalPage({ onOpenContact }: DjiRentalPageProps) {
     const tierLabel = activeTier
       ? `${activeTier.name} (${activeTier.price} ${activeTier.unitLabel})`
       : 'Gói tiêu chuẩn';
+    const durationSummary =
+      selectedTierId === 'tier-6h' && rentalDays === 1
+        ? '1 ca (6 tiếng)'
+        : `${rentalDays} ngày`;
     const addonNames =
       selectedAddons.length > 0
         ? selectedAddons.map((addon) => `${addon.name} (${addon.pricePerDay})`).join('; ')
         : 'Không thuê thêm phụ kiện lẻ';
     const deliveryLabel =
       deliveryMethod === 'studio'
-        ? 'Nhận & test máy trực tiếp tại Studio (Q. Bình Thạnh, TP.HCM)'
-        : 'Giao nhận hỏa tốc nội thành TP.HCM (45–60 phút)';
+        ? 'Nhận & test máy trực tiếp tại Studio (Phường Trấn Biên, Thành phố Đồng Nai)'
+        : 'Giao nhận tận nơi tại Đồng Nai (Phường Trấn Biên và khu vực lân cận)';
     const cleanDate = pickupDate.trim() || 'Trao đổi trực tiếp để giữ lịch trống';
     const cleanName = customerName.trim() || 'Khách hàng đặt lịch qua website';
     const cleanPhone = customerPhone.trim() || 'Liên hệ qua Zalo/Messenger';
@@ -234,9 +237,9 @@ export function DjiRentalPage({ onOpenContact }: DjiRentalPageProps) {
       bookingNotes.trim() || 'Cần tư vấn kiểm tra lịch máy trống và phương án đặt cọc phù hợp.';
 
     return [
-      '[POCKET MEDIA — ĐẶT THUÊ DJI OSMO POCKET 3]',
+      '[POCKET MEDIA — ĐẶT THUÊ DJI OSMO POCKET 4 PRO]',
       `• Gói thuê: ${tierLabel}`,
-      `• Số ngày dự kiến: ${rentalDays} ngày`,
+      `• Thời lượng dự kiến: ${durationSummary}`,
       `• Ngày nhận máy dự kiến: ${cleanDate}`,
       `• Phụ kiện thuê thêm: ${addonNames}`,
       `• Hình thức giao nhận: ${deliveryLabel}`,
@@ -253,6 +256,7 @@ export function DjiRentalPage({ onOpenContact }: DjiRentalPageProps) {
     pickupDate,
     rentalDays,
     selectedAddons,
+    selectedTierId,
   ]);
 
   const handleCopyBooking = () => {
@@ -271,7 +275,7 @@ export function DjiRentalPage({ onOpenContact }: DjiRentalPageProps) {
   const handleOpenDetailedContactModal = () => {
     onOpenContact({
       mode: 'dji-rental',
-      subjectLabel: `Đặt thuê DJI Osmo Pocket 3 — ${activeTier?.name ?? 'Creator Combo'}`,
+      subjectLabel: `Đặt thuê DJI Osmo Pocket 4 Pro — ${activeTier?.name ?? 'Vlog Combo'}`,
       prefillMessage: bookingSummaryText,
     });
   };
@@ -448,8 +452,8 @@ export function DjiRentalPage({ onOpenContact }: DjiRentalPageProps) {
                 <span className="text-brand-gradient">SẴN SÀNG BẤM MÁY</span>
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-                Phân biệt minh bạch giữa trang bị tiêu chuẩn có sẵn trong mọi gói Creator Combo và
-                các nhóm phụ kiện chuyên sâu có thể thuê thêm lẻ theo nhu cầu quay.
+                Phân biệt minh bạch giữa trang bị tiêu chuẩn có sẵn trong mọi gói Vlog Combo (7 món)
+                và các nhóm phụ kiện chuyên sâu có thể thuê thêm lẻ theo nhu cầu quay.
               </p>
             </div>
 
@@ -592,13 +596,14 @@ export function DjiRentalPage({ onOpenContact }: DjiRentalPageProps) {
             </div>
 
             <p className="max-w-md text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-              Mọi gói đều sử dụng full bộ DJI Osmo Pocket 3 Creator Combo chính hãng. Bấm chọn
-              gói bất kỳ để tính lịch thuê nhanh ở bên dưới.
+              Mọi gói đều sử dụng full bộ DJI Osmo Pocket 4 Pro Vlog Combo chính hãng (kèm Fill
+              Light, DJI Mic Mini 2 Transmitter, Osmo FrameTap, Osmo Mini Tripod, Carrying Bag &amp;
+              tay cầm pin TELESIN 5000mAh). Bấm chọn gói bất kỳ để tính lịch thuê nhanh ở bên dưới.
             </p>
           </div>
 
-          {/* 4-Column Responsive Tier Cards */}
-          <div className="dji-tiers-grid mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {/* 3-Column Responsive Tier Cards */}
+          <div className="dji-tiers-grid mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {DJI_RENTAL_TIERS.map((tier) => {
               const isSelected = selectedTierId === tier.id;
               const tierContent = (
@@ -612,7 +617,7 @@ export function DjiRentalPage({ onOpenContact }: DjiRentalPageProps) {
                       {tier.recommended ? (
                         <span className="bg-brand-gradient inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-[#050505]">
                           <Sparkles className="h-3 w-3" aria-hidden="true" />
-                          <span>Đề xuất</span>
+                          <span>Phổ biến</span>
                         </span>
                       ) : tier.savingsBadge ? (
                         <span className="tnum rounded-full border border-[#FF7A00]/40 bg-[#FF5500]/15 px-2.5 py-1 text-[11px] font-bold text-[#FFB800]">
@@ -1107,18 +1112,18 @@ export function DjiRentalPage({ onOpenContact }: DjiRentalPageProps) {
                         </button>
                         <button
                           type="button"
-                          aria-pressed={deliveryMethod === 'hcm-express'}
+                          aria-pressed={deliveryMethod === 'dongnai-express'}
                           onClick={() => {
-                            setDeliveryMethod('hcm-express');
+                            setDeliveryMethod('dongnai-express');
                             setCopyStatus('idle');
                           }}
                           className={`min-h-[46px] cursor-pointer rounded-xl border px-3 text-xs font-bold transition-colors ${
-                            deliveryMethod === 'hcm-express'
+                            deliveryMethod === 'dongnai-express'
                               ? 'border-[#FF7A00] bg-[#FF5500]/18 text-white'
                               : 'border-white/12 bg-[#050505] text-zinc-300 hover:border-white/25'
                           }`}
                         >
-                          Giao hỏa tốc HCM
+                          Giao nhận Đồng Nai
                         </button>
                       </div>
                     </div>
@@ -1212,7 +1217,7 @@ export function DjiRentalPage({ onOpenContact }: DjiRentalPageProps) {
                         setBookingNotes(event.target.value);
                         setCopyStatus('idle');
                       }}
-                      placeholder="VD: Giao giúp mình tới Quận 1 trước 08:30 sáng, đặt cọc CCCD gắn chip + 2tr..."
+                      placeholder="VD: Giao giúp mình tại Phường Trấn Biên, Thành phố Đồng Nai trước 08:30 sáng, đặt cọc CCCD gắn chip + 2tr..."
                       className="w-full resize-none rounded-xl border border-white/12 bg-[#050505] p-3.5 text-sm text-white placeholder:text-zinc-400 focus:border-[#FF7A00] focus:outline-none"
                     />
                   </div>

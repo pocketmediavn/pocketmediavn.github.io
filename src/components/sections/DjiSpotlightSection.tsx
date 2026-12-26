@@ -91,11 +91,11 @@ export function DjiSpotlightSection({
   const handleBookPackage = (pkg: DjiRentalPackage) => {
     onOpenContact({
       mode: 'dji-rental',
-      subjectLabel: `Đặt thuê DJI Osmo Pocket 3 — ${pkg.name}`,
+      subjectLabel: `Đặt thuê DJI Osmo Pocket 4 Pro — ${pkg.name}`,
       prefillMessage: [
-        `Xin chào Pocket Media, mình muốn đặt thuê DJI Osmo Pocket 3 (${pkg.name} - ${pkg.durationLabel}, giá tham khảo ${pkg.price}).`,
+        `Xin chào Pocket Media, mình muốn đặt thuê DJI Osmo Pocket 4 Pro (${pkg.name} - ${pkg.durationLabel}, giá tham khảo ${pkg.price}${pkg.unitLabel ? ` ${pkg.unitLabel}` : ''}).`,
         'Ngày nhận máy dự kiến: ...',
-        'Thời gian sử dụng & địa điểm giao nhận: ...',
+        'Thời gian sử dụng & địa điểm giao nhận tại Đồng Nai: ...',
       ].join('\n'),
     });
   };
@@ -140,10 +140,10 @@ export function DjiSpotlightSection({
 
             <h2 className="font-display text-4xl leading-[1.03] font-extrabold tracking-tight uppercase sm:text-6xl lg:text-[4.25rem]">
               <span className="text-white">THUÊ </span>
-              <span className="text-brand-gradient">DJI OSMO POCKET 3</span>
+              <span className="text-brand-gradient">DJI OSMO POCKET 4 PRO</span>
               <span className="text-outline block sm:inline">
                 {' '}
-                CREATOR COMBO.
+                VLOG COMBO.
               </span>
             </h2>
           </div>
@@ -151,8 +151,8 @@ export function DjiSpotlightSection({
           <div className="flex max-w-md flex-col items-start gap-4">
             <p className="text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
               Giải pháp thiết bị quay dựng bỏ túi dành riêng cho nhà sáng tạo nội
-              dung, ekip sự kiện và thương hiệu cần quay nhanh — giao nhận nội
-              thành chỉ trong 60 phút.
+              dung, ekip sự kiện và thương hiệu cần quay nhanh — giao nhận nhanh
+              tại Đồng Nai (Phường Trấn Biên và khu vực lân cận).
             </p>
             <Link
               to="/thue-dji-pocket"
@@ -174,7 +174,7 @@ export function DjiSpotlightSection({
           <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/9] lg:aspect-[21/10]">
             <img
               src={djiPocketImg}
-              alt="DJI Osmo Pocket 3 Creator Combo kèm DJI Mic 2 và bộ lọc ND tại Pocket Media"
+              alt="DJI Osmo Pocket 4 Pro Vlog Combo kèm DJI Mic Mini 2, Fill Light và tay cầm pin TELESIN 5000mAh tại Pocket Media"
               loading="lazy"
               className="h-full w-full object-cover object-center"
             />
@@ -250,12 +250,16 @@ export function DjiSpotlightSection({
                       {pkg.durationLabel}
                     </span>
 
-                    {pkg.recommended && (
+                    {pkg.recommended ? (
                       <span className="bg-brand-gradient inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold text-[#050505]">
                         <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Phổ biến nhất</span>
+                        <span>Phổ biến</span>
                       </span>
-                    )}
+                    ) : pkg.savingsBadge ? (
+                      <span className="tnum inline-flex items-center rounded-full border border-[#FF7A00]/40 bg-[#FF5500]/15 px-3 py-1 text-xs font-bold text-[#FFB800]">
+                        {pkg.savingsBadge}
+                      </span>
+                    ) : null}
                   </div>
 
                   <h3 className="mt-4 font-display text-2xl font-extrabold tracking-wide text-white uppercase sm:text-[1.75rem]">
@@ -267,7 +271,7 @@ export function DjiSpotlightSection({
                       {pkg.price}
                     </span>
                     <span className="text-xs font-medium text-[#A1A1AA]">
-                      / trọn gói
+                      {pkg.unitLabel ?? '/ trọn gói'}
                     </span>
                   </div>
 

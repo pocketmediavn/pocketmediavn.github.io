@@ -117,6 +117,8 @@ export interface DjiRentalPackage {
   name: string;
   durationLabel: string;
   price: string;
+  unitLabel?: string;
+  savingsBadge?: string;
   depositNote: string;
   includes: string[];
   recommended?: boolean;
@@ -310,7 +312,7 @@ const HERO_FLOATING_CARDS: HeroFloatingCard[] = [
     id: 'fc-dji',
     iconName: 'camera',
     title: 'Thuê DJI Pocket 24/7',
-    subtitle: 'Osmo Pocket 3 Creator Combo giao nhanh trong 60 phút',
+    subtitle: 'Osmo Pocket 4 Pro Vlog Combo giao nhận nhanh tại Đồng Nai',
   },
 ];
 
@@ -318,7 +320,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-01',
     indexLabel: '01',
-    tagline: 'CREATIVE STUDIO • TP.HCM',
+    tagline: 'CREATIVE STUDIO • ĐỒNG NAI',
     headlineSolidTop: 'SÁNG TẠO',
     headlineAccent: 'ĐỊNH HÌNH',
     headlineOutline: 'THƯƠNG HIỆU.',
@@ -331,7 +333,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-02',
     indexLabel: '02',
-    tagline: 'VIDEO PRODUCTION • 4K 120FPS',
+    tagline: 'VIDEO PRODUCTION • 4K/240FPS',
     headlineSolidTop: 'KHUNG HÌNH',
     headlineAccent: 'CHẠM ĐÚNG',
     headlineOutline: 'NHỊP CẢM XÚC.',
@@ -357,14 +359,14 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-04',
     indexLabel: '04',
-    tagline: 'GEAR RENTAL • CREATOR COMBO',
-    headlineSolidTop: 'OSMO POCKET 3',
+    tagline: 'GEAR RENTAL • VLOG COMBO',
+    headlineSolidTop: 'OSMO POCKET 4 PRO',
     headlineAccent: 'QUAY MƯỢT',
     headlineOutline: 'MỌI KHOẢNH KHẮC.',
     description:
-      'Dịch vụ cho thuê DJI Osmo Pocket 3 Creator Combo kèm DJI Mic 2, ND filter và pin mở rộng — kiểm tra kỹ thuật chuẩn studio, thủ tục nhận máy siêu gọn.',
+      'Dịch vụ cho thuê DJI Osmo Pocket 4 Pro Vlog Combo kèm Fill Light, DJI Mic Mini 2 Transmitter, Osmo FrameTap và tay cầm pin TELESIN 5000mAh — kiểm tra kỹ thuật chuẩn studio, thủ tục nhận máy siêu gọn tại Đồng Nai.',
     image: heroStage04Img,
-    imageAlt: 'Gimbal DJI Osmo Pocket 3 3D cùng DJI Mic 2 và ND Filter tại Pocket Media',
+    imageAlt: 'Gimbal DJI Osmo Pocket 4 Pro Vlog Combo 3D cùng DJI Mic Mini 2, Fill Light và tay cầm pin TELESIN 5000mAh tại Pocket Media',
     floatingCards: HERO_FLOATING_CARDS,
   },
 ];
@@ -380,7 +382,7 @@ export const SHOWREEL_PREVIEW: PreviewModalPayload = {
   metrics: ['45+ Chiến dịch hoàn tất', '28M+ Lượt xem tự nhiên', '96% Khách hàng tái ký'],
   deliverables: [
     'Creative Direction & Storyboard',
-    'Quay 4K 120fps / Color Grading',
+    'Quay 4K/240fps / Color Grading',
     'Sound Design & Motion Graphics',
     'Cutdown đa định dạng 16:9 & 9:16',
   ],
@@ -496,7 +498,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     year: '2025',
     summary:
       'Quay dựng TVC 45 giây chuẩn anamorphic kết hợp kỹ thuật ánh sáng rim-light, macro sản phẩm và sound design đa lớp cho chiến dịch launching toàn quốc.',
-    metrics: ['4K 120fps Anamorphic', '1.6M Views Tuần đầu', '+42% Pre-order'],
+    metrics: ['4K/240fps Anamorphic', '1.6M Views Tuần đầu', '+42% Pre-order'],
     deliverables: [
       'Creative Concept & Storyboard',
       'Bấm máy Studio & High-speed Motion',
@@ -549,7 +551,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
 export const POCKET_REELS: PocketReelItem[] = [
   {
     id: 'reel-01',
-    title: 'Cold Brew Pour — Slow Motion 120fps',
+    title: 'Cold Brew Pour — Slow Motion 240fps',
     categoryTag: 'F&B MACRO',
     viewsLabel: '1.9M Views',
     duration: '0:24',
@@ -580,7 +582,7 @@ export const POCKET_REELS: PocketReelItem[] = [
     duration: '0:32',
     thumbnail: reel3Img,
     thumbnailAlt: 'Khung hình dọc quay xe ban đêm hiệu ứng tốc độ cam-vàng',
-    hookNote: 'Quay rolling ban đêm bằng Osmo Pocket 3 kết hợp ND filter & âm thanh pô.',
+    hookNote: 'Quay rolling ban đêm bằng Osmo Pocket 4 Pro kết hợp ND filter & âm thanh pô.',
     tiktokUrl: 'https://www.tiktok.com/@pocketmedia.vn',
     videoUrl: undefined,
   },
@@ -598,13 +600,13 @@ export const POCKET_REELS: PocketReelItem[] = [
   },
   {
     id: 'reel-05',
-    title: 'BTS Gimbal Rig — Hậu trường Pocket 3',
+    title: 'BTS Gimbal Rig — Hậu trường Pocket 4 Pro',
     categoryTag: 'BTS SET',
     viewsLabel: '1.2M Views',
     duration: '0:35',
     thumbnail: reel5Img,
-    thumbnailAlt: 'Khung hình dọc hậu trường quay phim với gimbal DJI Osmo Pocket 3',
-    hookNote: 'Chia sẻ góc máy thấp di chuyển linh hoạt bằng combo DJI Pocket 3.',
+    thumbnailAlt: 'Khung hình dọc hậu trường quay phim với gimbal DJI Osmo Pocket 4 Pro',
+    hookNote: 'Chia sẻ góc máy thấp di chuyển linh hoạt bằng combo DJI Pocket 4 Pro.',
     tiktokUrl: 'https://www.tiktok.com/@pocketmedia.vn',
     videoUrl: undefined,
   },
@@ -613,60 +615,64 @@ export const POCKET_REELS: PocketReelItem[] = [
 export const DJI_SPEC_BADGES: DjiSpecBadge[] = [
   {
     id: 'dji-4k',
-    label: 'Quay 4K 120fps',
-    detail: 'Cảm biến 1-inch CMOS, chuẩn màu 10-bit D-Log M quay đêm siêu sạch.',
+    label: 'Quay 4K/240fps • Camera kép',
+    detail: '1" CMOS (LOFIC 17 stops, 20mm f/2.0) + 1/1.28" tele 60mm f/1.8 zoom quang 3×, 10-bit D-Log 2.',
     iconName: 'video',
   },
   {
     id: 'dji-gimbal',
-    label: 'Gimbal 3 trục',
-    detail: 'Chống rung cơ học mượt như slider, bỏ túi gọn nhẹ chỉ 179g.',
+    label: 'Gimbal 3 trục • Pin 210 phút',
+    detail: 'ActiveTrack 8.0, màn hình xoay 2" 1000 nits, 103GB tích hợp, 230g + tay cầm TELESIN 5000mAh.',
     iconName: 'aperture',
   },
   {
     id: 'dji-mic',
-    label: 'Mic thu âm chuẩn',
-    detail: 'Kết nối thẳng DJI Mic 2 không dây, lọc ồn thông minh thu vlog/phỏng vấn.',
+    label: 'DJI Mic Mini 2 & Fill Light',
+    detail: 'Micro thu âm không dây DJI Mic Mini 2 Transmitter kèm đèn trợ sáng Fill Light gắn trực tiếp.',
     iconName: 'mic',
   },
 ];
 
 export const DJI_RENTAL_PACKAGES: DjiRentalPackage[] = [
   {
-    id: 'pkg-1day',
-    name: 'Gói 1 Ngày Linh Hoạt',
-    durationLabel: '24 giờ sử dụng',
-    price: '320.000đ',
-    depositNote: 'Cọc CCCD gắn chip hoặc giữ cọc theo thỏa thuận',
+    id: 'pkg-6h',
+    name: 'Gói 6 Tiếng (Trọn bộ)',
+    durationLabel: '6 tiếng sử dụng',
+    price: '150.000đ',
+    unitLabel: '/ 6 tiếng',
+    depositNote: 'Phù hợp quay nhanh sự kiện, vlog nửa ngày, chụp/quay sản phẩm ngắn',
     includes: [
-      'DJI Osmo Pocket 3 + Màn hình xoay 2 inch',
-      'Thẻ nhớ Sandisk Extreme Pro 128GB',
-      'Tay cầm nối dài & Túi chống sốc',
+      'Osmo Pocket 4P (DJI Osmo Pocket 4 Pro) + 103 GB tích hợp',
+      'DJI Mic Mini 2 Transmitter + Fill Light + Osmo FrameTap',
+      'Osmo Mini Tripod + Carrying Bag + Tay cầm pin TELESIN 5000mAh',
     ],
   },
   {
-    id: 'pkg-weekend',
-    name: 'Creator Combo Cuối Tuần',
-    durationLabel: '3 ngày (T6 – CN)',
-    price: '790.000đ',
-    depositNote: 'Tiết kiệm 18% • Hỗ trợ giao nhận nhanh nội thành',
+    id: 'pkg-1day',
+    name: 'Gói 1 Ngày / 24h (Trọn bộ)',
+    durationLabel: '24 giờ sử dụng',
+    price: '230.000đ',
+    unitLabel: '/ ngày',
+    depositNote: 'Cọc CCCD gắn chip hoặc phương án thế chấp linh hoạt • Giao nhận nhanh Đồng Nai',
     includes: [
-      'Full bộ Osmo Pocket 3 Creator Combo chính hãng',
-      'DJI Mic 2 không dây + Bông lọc gió + Nam châm kẹp',
-      'Battery Handle (pin kép) + Mini Tripod + Bộ Filter ND/Mist',
+      'Full bộ DJI Osmo Pocket 4 Pro Vlog Combo (7 món chuẩn studio)',
+      'DJI Mic Mini 2 Transmitter + Fill Light + Osmo FrameTap + Osmo Mini Tripod',
+      'Tay cầm pin dự phòng TELESIN 5000mAh + Carrying Bag bảo vệ',
     ],
     recommended: true,
   },
   {
-    id: 'pkg-week',
-    name: 'Gói Production 7 Ngày',
-    durationLabel: '7 ngày trọn chiến dịch',
-    price: '1.650.000đ',
-    depositNote: 'Ưu đãi ekip quay du lịch, sự kiện & dự án dài ngày',
+    id: 'pkg-3plus',
+    name: 'Gói Từ 3 Ngày Trở Lên (Trọn bộ)',
+    durationLabel: 'Từ 3 ngày trở lên',
+    price: '210.000đ',
+    unitLabel: '/ ngày',
+    savingsBadge: 'Tiết kiệm nhất',
+    depositNote: 'Ưu đãi đi du lịch, công tác, quay dự án dài ngày',
     includes: [
-      'Full Creator Combo + 2 Thẻ nhớ 128GB tốc độ cao',
-      '2x Pin mở rộng + Sạc nhanh 65W + Ngàm gắn xe/balo',
-      'Hướng dẫn set D-Log M & hỗ trợ kỹ thuật 24/7',
+      'Full bộ DJI Osmo Pocket 4 Pro Vlog Combo + TELESIN 5000mAh',
+      'Bộ nhớ trong 103 GB (+ tùy chọn mở rộng microSD tới 1 TB)',
+      'Hướng dẫn set 10-bit D-Log 2 & hỗ trợ kỹ thuật 24/7',
     ],
   },
 ];
@@ -676,158 +682,193 @@ export const DJI_RENTAL_PACKAGES: DjiRentalPackage[] = [
 // ============================================================================
 
 export const DJI_RENTAL_HERO: DjiRentalHeroData = {
-  tagline: 'DỊCH VỤ CHO THUÊ THIẾT BỊ • POCKET MEDIA TP.HCM',
+  tagline: 'DỊCH VỤ CHO THUÊ THIẾT BỊ • POCKET MEDIA ĐỒNG NAI',
   headlineTop: 'THUÊ DJI OSMO',
-  headlineAccent: 'POCKET 3',
-  headlineOutline: 'CREATOR COMBO.',
+  headlineAccent: 'POCKET 4 PRO',
+  headlineOutline: 'VLOG COMBO.',
   description:
-    'Trọn bộ máy quay chống rung cảm biến 1-inch kèm DJI Mic 2, Battery Handle và phụ kiện quay dựng chuyên sâu — bảo dưỡng chuẩn studio, giao nhận hỏa tốc nội thành TP.HCM trong 60 phút.',
+    'Trọn bộ DJI Osmo Pocket 4 Pro Vlog Combo (giá trị niêm yết 19.999.000đ) kèm Fill Light, DJI Mic Mini 2 Transmitter, Osmo FrameTap, Osmo Mini Tripod, Carrying Bag và tay cầm pin dự phòng TELESIN 5000mAh — bảo dưỡng chuẩn studio, giao nhận nhanh tại Đồng Nai (Phường Trấn Biên và khu vực lân cận).',
   image: djiPocketImg,
-  imageAlt: 'DJI Osmo Pocket 3 Creator Combo kèm DJI Mic 2 và phụ kiện tại Pocket Media',
+  imageAlt: 'DJI Osmo Pocket 4 Pro Vlog Combo kèm DJI Mic Mini 2, Fill Light và tay cầm pin TELESIN 5000mAh tại Pocket Media',
   quickHighlights: [
-    'Test máy, gimbal & mic kỹ lưỡng trước khi nhận',
-    'Giá thuê từ 250.000đ/ngày khi thuê từ 3 ngày',
-    'Thủ tục nhanh gọn — CCCD gắn chip / VNeID mức 2',
+    'Test kỹ camera kép, gimbal 3 trục, ActiveTrack 8.0 & mic trước khi nhận',
+    'Giá thuê trọn bộ chỉ từ 150.000đ/6 tiếng • 210.000đ/ngày khi thuê từ 3 ngày',
+    'Thủ tục nhanh gọn — CCCD gắn chip / VNeID mức 2 tại Đồng Nai',
   ],
 };
 
 export const DJI_ACCESSORIES: DjiAccessoryItem[] = [
   {
     id: 'acc-body',
-    name: 'Thân máy DJI Osmo Pocket 3 + Màn hình xoay 2"',
+    name: 'Osmo Pocket 4P (DJI Osmo Pocket 4 Pro)',
     category: 'Thân máy chính',
     availability: 'included',
     description:
-      'Cảm biến CMOS 1-inch thu sáng vượt trội, xoay dọc/ngang tức thì 9:16 – 16:9, ActiveTrack 6.0 bám nét khuôn mặt chuẩn xác.',
-    specs: ['4K 120fps Slow-Motion', '10-bit D-Log M / HLG', 'Gimbal cơ học 3 trục'],
+      'Camera kép vật lý gồm ống kính góc rộng 1-inch CMOS (công nghệ LOFIC, dải động 17 stops, 20mm f/2.0) và ống trung-tele 1/1.28-inch CMOS (60mm f/1.8, zoom quang học 3×, zoom số tối đa 12× xóa phông chân dung tự nhiên). Quay 4K/240fps (góc rộng) và 4K/200fps (trung-tele), 10-bit D-Log 2 / HLG, bitrate tối đa 180 Mbps, quay dọc 3K (9:16). Gimbal cơ học 3 trục + ActiveTrack 8.0 bám nhiều người, màn hình cảm ứng xoay 2.0 inch 1000 nits, trọng lượng 230g, bộ nhớ trong 103 GB (+ hỗ trợ microSD tới 1 TB, truyền file USB 3.1 tới 800 MB/s), pin máy quay tới 210 phút (sạc nhanh 18 phút đạt 80%).',
+    specs: [
+      'Camera kép: 1" CMOS (LOFIC 17 stops, 20mm f/2.0) + 1/1.28" tele 60mm f/1.8 (zoom quang 3×, zoom số tối đa 12×)',
+      '4K/240fps & 4K/200fps • 10-bit D-Log 2 / HLG • 180 Mbps • Quay dọc 3K (9:16)',
+      'Gimbal 3 trục • ActiveTrack 8.0 • Màn hình 2.0" 1000 nits • 230g • 103 GB (+ microSD 1 TB, USB 3.1 800 MB/s) • Pin 210 phút (18 phút đạt 80%)',
+    ],
     image: djiComboBodyImg,
-    imageAlt: 'Thân máy DJI Osmo Pocket 3 với màn hình cảm ứng xoay 2 inch',
+    imageAlt: 'Thân máy Osmo Pocket 4P (DJI Osmo Pocket 4 Pro) camera kép và màn hình xoay 2.0 inch 1000 nits',
   },
   {
-    id: 'acc-mic2',
-    name: 'DJI Mic 2 Không dây + Lọc gió & Nam châm kẹp',
-    category: 'Thu âm chuyên nghiệp',
+    id: 'acc-fill-light',
+    name: 'Fill Light (Đèn trợ sáng mini gắn trực tiếp)',
+    category: 'Ánh sáng trợ quay',
     availability: 'included',
     description:
-      'Kết nối Bluetooth trực tiếp không cần đầu thu rời, ghi âm 32-bit float chống vỡ tiếng khi quay phỏng vấn, vlog hoặc sự kiện đông người.',
-    specs: ['Chống ồn thông minh', 'Bông lọc gió Deadcat', 'Nam châm kẹp giấu áo'],
-    image: djiMic2Img,
-    imageAlt: 'Bộ thu âm không dây DJI Mic 2 kèm lọc gió và nam châm kẹp',
-  },
-  {
-    id: 'acc-power-tripod',
-    name: 'Battery Handle + Mini Tripod + Dây sạc nhanh PD',
-    category: 'Pin & Chân máy',
-    availability: 'included',
-    description:
-      'Tay cầm tích hợp pin dự phòng giúp tăng thêm 62% thời lượng quay, cổng ren 1/4" gắn chắc chắn lên Mini Tripod để quay tĩnh hoặc timelapse.',
-    specs: ['Pin mở rộng 950mAh', 'Mini Tripod gọn nhẹ', 'Hỗ trợ sạc nhanh 30W'],
-    image: djiPowerTripodImg,
-    imageAlt: 'Pin tay cầm Battery Handle và chân máy Mini Tripod cho Osmo Pocket 3',
-  },
-  {
-    id: 'acc-wide-case',
-    name: 'Ống kính Góc Rộng Wide-Angle + Hộp chống sốc',
-    category: 'Quang học & Bảo vệ',
-    availability: 'included',
-    description:
-      'Ống kính từ tính mở rộng góc nhìn lên 108° (tương đương 15mm) cực hợp quay vlog cầm tay, nội thất và bất động sản; đi kèm hộp bảo vệ chống va đập.',
-    specs: ['Ngàm hít nam châm nhanh', 'Góc rộng 108° FOV', 'Hộp Creator Bag chính hãng'],
+      'Đèn trợ sáng mini gắn trực tiếp lên thân máy Osmo Pocket 4P, cho ánh sáng mềm mịn tôn da khi quay vlog trong nhà, review F&B hoặc phỏng vấn buổi tối.',
+    specs: ['Gắn trực tiếp lên thân máy', 'Ánh sáng mềm tôn da', 'Tối ưu quay đêm & F&B'],
     image: djiFiltersLensImg,
-    imageAlt: 'Ống kính góc rộng nam châm và hộp bảo vệ chống sốc cho DJI Pocket 3',
+    imageAlt: 'Đèn trợ sáng mini Fill Light gắn trực tiếp cho DJI Osmo Pocket 4 Pro',
   },
   {
-    id: 'acc-sd-v30',
-    name: 'Thẻ nhớ SanDisk Extreme Pro V30 128GB',
-    category: 'Lưu trữ tốc độ cao',
+    id: 'acc-mic-mini2',
+    name: 'DJI Mic Mini 2 Transmitter',
+    category: 'Thu âm không dây',
     availability: 'included',
     description:
-      'Đủ không gian ghi hơn 3 giờ video 4K 60fps 10-bit ổn định không drop frame, đi kèm đầu đọc thẻ USB-C hỗ trợ chép file nhanh ra laptop/iPhone.',
-    specs: ['Chuẩn U3 / V30 200MB/s', 'Chép file tại chỗ miễn phí', 'Kèm hộp đựng thẻ'],
+      'Micro thu âm không dây DJI Mic Mini 2 Transmitter nhỏ gọn kẹp cổ áo, kết nối trực tiếp với Osmo Pocket 4P và lọc ồn thông minh cho giọng nói sạch rõ khi quay vlog hoặc phỏng vấn.',
+    specs: ['Thu âm không dây ổn định', 'Lọc ồn thông minh', 'Nhỏ gọn kẹp cổ áo'],
+    image: djiMic2Img,
+    imageAlt: 'Micro thu âm không dây DJI Mic Mini 2 Transmitter cho Pocket 4 Pro',
+  },
+  {
+    id: 'acc-frametap',
+    name: 'Osmo FrameTap',
+    category: 'Khung mở rộng & Rigging',
+    availability: 'included',
+    description:
+      'Khung bảo vệ và ngàm mở rộng Osmo FrameTap chuyên dụng cho Pocket 4 Pro, giúp thao tác gắn phụ kiện, Fill Light hoặc chuyển đổi góc quay nhanh chóng và chắc chắn.',
+    specs: ['Khung bảo vệ & mở rộng', 'Thao tác gắn phụ kiện nhanh', 'Tương thích Pocket 4 Pro'],
     image: djiMountsStorageImg,
-    imageAlt: 'Thẻ nhớ tốc độ cao SanDisk Extreme Pro và phụ kiện lưu trữ',
+    imageAlt: 'Khung mở rộng Osmo FrameTap tương thích DJI Osmo Pocket 4 Pro',
+  },
+  {
+    id: 'acc-mini-tripod',
+    name: 'Osmo Mini Tripod',
+    category: 'Chân đế hỗ trợ',
+    availability: 'included',
+    description:
+      'Chân đế 3 chạc gọn nhẹ sử dụng ren chuẩn 1/4", đặt máy vững vàng trên bàn hoặc mặt phẳng để quay tĩnh, livestream, review sản phẩm và timelapse.',
+    specs: ['Chân đế 3 chạc chắc chắn', 'Ren chuẩn 1/4"', 'Quay tĩnh & Timelapse'],
+    image: djiPowerTripodImg,
+    imageAlt: 'Chân máy Osmo Mini Tripod ren 1/4 inch đi kèm bộ Vlog Combo',
+  },
+  {
+    id: 'acc-carrying-bag',
+    name: 'Carrying Bag (Túi đựng bảo vệ)',
+    category: 'Túi bảo vệ trọn bộ',
+    availability: 'included',
+    description:
+      'Túi đựng bảo vệ chuyên dụng chống sốc và chống trầy xước, chia ngăn gọn gàng cho cả bộ DJI Osmo Pocket 4 Pro Vlog Combo và phụ kiện khi di chuyển.',
+    specs: ['Chống sốc & trầy xước', 'Ngăn chứa gọn cả bộ', 'Tiện di chuyển'],
+    image: djiComboBodyImg,
+    imageAlt: 'Túi đựng bảo vệ Carrying Bag của bộ DJI Osmo Pocket 4 Pro Vlog Combo',
+  },
+  {
+    id: 'acc-telesin-5000',
+    name: 'Tay cầm pin dự phòng TELESIN 5000mAh',
+    category: 'Pin mở rộng',
+    availability: 'included',
+    description:
+      'Dung lượng 5000mAh/5V sạc trực tiếp khi đang quay cho thời lượng tác nghiệp thoải mái cả ngày dài, tích hợp đèn LED 4 vạch báo pin và lỗ ren 1/4" dưới đáy để gắn tripod. Chỉ tương thích Pocket 4 Pro.',
+    specs: ['5000mAh/5V sạc trực tiếp khi quay', 'Đèn LED 4 vạch & lỗ ren 1/4"', 'Tương thích Pocket 4 Pro'],
+    image: djiPowerTripodImg,
+    imageAlt: 'Tay cầm pin dự phòng TELESIN 5000mAh tương thích Pocket 4 Pro',
   },
   {
     id: 'acc-nd-filters',
     name: 'Bộ Filter ND16 / ND64 / ND256, CPL & Black Mist 1/4',
-    category: 'Filter điện ảnh',
+    category: 'Filter điện ảnh (Thuê thêm lẻ)',
     availability: 'addon',
     addonPrice: '+60.000đ/ngày',
     description:
-      'Giữ tốc độ màn trập chuẩn 1/50s – 1/100s khi quay ngoài trời nắng gắt, khử bóng phản chiếu kính (CPL) và làm dịu vùng highlight điện ảnh (Black Mist).',
-    specs: ['Nam châm siêu mỏng', 'Không cấn gimbal khi gập', 'Kính quang học phủ Nano'],
+      'Giữ tốc độ màn trập chuẩn khi quay ngoài trời nắng gắt, khử bóng phản chiếu kính (CPL) và làm dịu vùng highlight điện ảnh (Black Mist) — thiết kế tương thích Pocket 4 Pro.',
+    specs: ['Tương thích Pocket 4 Pro', 'Không cấn gimbal khi gập', 'Kính quang học phủ Nano'],
     image: djiFiltersLensImg,
-    imageAlt: 'Bộ filter nam châm ND, CPL và Black Mist cho DJI Osmo Pocket 3',
+    imageAlt: 'Bộ filter nam châm ND, CPL và Black Mist cho DJI Osmo Pocket 4 Pro',
   },
   {
     id: 'acc-mounts-v60',
-    name: 'Ngàm Ngực / Kẹp Ba Lô / Giác Hút Ô Tô + Thẻ V60 256GB',
-    category: 'Ngàm hành động & Lưu trữ Pro',
+    name: 'Combo Ngàm Ngực / Kẹp Ba Lô / Giác Hút Ô Tô',
+    category: 'Ngàm hành động (Thuê thêm lẻ)',
     availability: 'addon',
     addonPrice: '+50.000đ/ngày',
     description:
-      'Gắn chắc chắn lên kính lái xe hơi quay car rolling shot, dây đeo ngực POV chạy bộ/review xe máy hoặc nâng cấp thẻ V60 256GB cho dự án quay cả ngày.',
-    specs: ['Giác hút chân không đôi', 'Kẹp xoay 360° Quick-Release', 'Thẻ V60 256GB (tùy chọn)'],
+      'Gắn chắc chắn lên kính lái xe hơi quay car rolling shot hoặc dây đeo ngực POV chạy bộ/review xe máy cùng Pocket 4 Pro.',
+    specs: ['Giác hút chân không đôi', 'Kẹp xoay 360° Quick-Release', 'Dây an toàn chống rơi'],
     image: djiMountsStorageImg,
-    imageAlt: 'Bộ ngàm gắn ngực, kẹp ba lô, giác hút ô tô và thẻ nhớ V60',
+    imageAlt: 'Combo ngàm gắn ngực, kẹp ba lô và giác hút ô tô cho Pocket 4 Pro',
+  },
+  {
+    id: 'acc-microsd-pro',
+    name: 'Thẻ nhớ microSD tốc độ cao (SanDisk V60 256GB / hỗ trợ tới 1TB)',
+    category: 'Lưu trữ mở rộng (Thuê thêm lẻ)',
+    availability: 'addon',
+    addonPrice: '+40.000đ/ngày',
+    description:
+      'Bổ sung dung lượng quay 4K/240fps hoặc quay dài ngày bên cạnh bộ nhớ trong 103 GB tích hợp sẵn trên Osmo Pocket 4P (máy hỗ trợ thẻ microSD tới 1 TB).',
+    specs: ['Chuẩn V60 tốc độ cao', 'Mở rộng thêm ngoài 103 GB tích hợp', 'Hỗ trợ microSD tới 1 TB'],
+    image: djiMountsStorageImg,
+    imageAlt: 'Thẻ nhớ microSD tốc độ cao mở rộng cho DJI Osmo Pocket 4 Pro',
+  },
+  {
+    id: 'acc-mic-mini2-second',
+    name: 'DJI Mic Mini 2 Transmitter thứ 2 (Phỏng vấn 2 người)',
+    category: 'Thu âm mở rộng (Thuê thêm lẻ)',
+    availability: 'addon',
+    addonPrice: '+80.000đ/ngày',
+    description:
+      'Bổ sung thêm 1 transmitter DJI Mic Mini 2 để thu song song 2 người nói cùng lúc trong các buổi phỏng vấn, talkshow hoặc review đôi.',
+    specs: ['Thu song song 2 kênh riêng biệt', 'Kết nối không dây DJI Mic Mini 2', 'Kèm nam châm kẹp & lọc gió'],
+    image: djiMic2Img,
+    imageAlt: 'Transmitter DJI Mic Mini 2 thứ 2 cho quay phỏng vấn 2 người',
   },
 ];
 
 export const DJI_RENTAL_TIERS: DjiRentalTier[] = [
   {
-    id: 'tier-1day',
-    name: 'Gói 1 Ngày',
-    durationBadge: '1 Ngày (24h)',
-    price: '320.000đ',
-    unitLabel: '/ 24 giờ',
-    depositSummary: 'Cọc CCCD gắn chip + 2.000.000đ (hoặc phương án linh hoạt)',
+    id: 'tier-6h',
+    name: 'Gói 6 Tiếng (Trọn bộ)',
+    durationBadge: '6 Tiếng (Trọn bộ)',
+    price: '150.000đ',
+    unitLabel: '/ 6 tiếng',
+    depositSummary: 'Phù hợp quay nhanh sự kiện, vlog nửa ngày, chụp/quay sản phẩm ngắn',
     highlights: [
-      'Full Creator Combo (Thân máy + Mic 2 + Battery Handle)',
-      'Ống kính góc rộng + Mini Tripod + Thẻ 128GB V30',
-      'Miễn phí hướng dẫn set màu D-Log M & góc quay cơ bản',
+      'Full bộ DJI Osmo Pocket 4 Pro Vlog Combo (7 món chính hãng)',
+      'Osmo Pocket 4P + Fill Light + DJI Mic Mini 2 Transmitter + Osmo FrameTap',
+      'Kèm Osmo Mini Tripod + Carrying Bag + Tay cầm pin TELESIN 5000mAh',
     ],
   },
   {
-    id: 'tier-weekend',
-    name: 'Gói 2 Ngày Cuối Tuần',
-    durationBadge: '2 Ngày (Cuối tuần)',
-    price: '580.000đ',
-    unitLabel: '/ 48 giờ',
-    savingsBadge: 'Tiết kiệm 10%',
-    depositSummary: 'Nhận máy tối T6 (sau 19h) miễn phí đêm đầu khi chốt lịch sớm',
+    id: 'tier-1day',
+    name: 'Gói 1 Ngày / 24h (Trọn bộ)',
+    durationBadge: '1 Ngày / 24h (Trọn bộ)',
+    price: '230.000đ',
+    unitLabel: '/ ngày',
+    depositSummary: 'Cọc CCCD gắn chip hoặc phương án thế chấp linh hoạt • Giao nhận nhanh Đồng Nai',
     highlights: [
-      'Trọn bộ Creator Combo + 01 Pin dự phòng mở rộng',
-      'Ưu đãi nhận máy sớm trước ngày quay 2 tiếng (nếu trống lịch)',
-      'Hỗ trợ giao & thu hồi tận nơi nội thành TP.HCM',
+      'Trọn bộ 7 món DJI Osmo Pocket 4 Pro Vlog Combo + Tay cầm pin TELESIN 5000mAh',
+      'Pin máy quay tới 210 phút + sạc nhanh 18 phút đạt 80% + 103 GB tích hợp sẵn',
+      'Miễn phí hướng dẫn set màu 10-bit D-Log 2, ActiveTrack 8.0 & giao nhận tại Đồng Nai',
     ],
     recommended: true,
   },
   {
     id: 'tier-3plus',
-    name: 'Gói 3+ Ngày Ekip',
-    durationBadge: '3 – 6 Ngày',
-    price: '250.000đ',
+    name: 'Gói Từ 3 Ngày Trở Lên (Trọn bộ)',
+    durationBadge: 'Từ 3 Ngày Trở Lên (Trọn bộ)',
+    price: '210.000đ',
     unitLabel: '/ ngày',
-    savingsBadge: 'Tiết kiệm 22%',
-    depositSummary: 'Tổng 3 ngày chỉ 750.000đ • Tặng kèm 01 ngày Filter ND/Mist',
+    savingsBadge: 'Tiết kiệm nhất',
+    depositSummary: 'Ưu đãi đi du lịch, công tác, quay dự án dài ngày • Hỗ trợ kỹ thuật 24/7',
     highlights: [
-      'Áp dụng đơn giá 250.000đ/ngày cho toàn bộ kỳ thuê từ 3 ngày',
-      'Kèm 02 thẻ nhớ 128GB V30 + Đầu đọc thẻ USB-C tốc độ cao',
-      'Ưu tiên đổi máy dự phòng trong 2h nếu phát sinh lỗi kỹ thuật',
-    ],
-  },
-  {
-    id: 'tier-week',
-    name: 'Gói Thuê Tuần (7 Ngày)',
-    durationBadge: '7 Ngày Trọn Tour',
-    price: '1.650.000đ',
-    unitLabel: '/ 7 ngày',
-    savingsBadge: 'Tiết kiệm 26%',
-    depositSummary: 'Chỉ ~235.000đ/ngày • Xuất hóa đơn VAT theo yêu cầu doanh nghiệp',
-    highlights: [
-      'Full Creator Combo + Bộ Filter ND/CPL + Ngàm gắn xe/balo',
-      '02 thẻ nhớ V30 128GB + Sạc nhanh 65W + Hộp chống sốc',
-      'Hỗ trợ kỹ thuật online 24/7 cho ekip đi tỉnh / công tác',
+      'Áp dụng đơn giá ưu đãi 210.000đ/ngày cho toàn bộ kỳ thuê từ 3 ngày trở lên',
+      'Full bộ DJI Osmo Pocket 4 Pro Vlog Combo + Tay cầm pin TELESIN 5000mAh',
+      '103 GB bộ nhớ trong (+ hỗ trợ microSD tới 1 TB) • Truyền file USB 3.1 tới 800 MB/s',
     ],
   },
 ];
@@ -835,10 +876,10 @@ export const DJI_RENTAL_TIERS: DjiRentalTier[] = [
 export const DJI_ADDON_RATES: DjiAddonRate[] = [
   {
     id: 'addon-filter',
-    name: 'Bộ Filter ND16/64/256 + CPL + Black Mist 1/4',
+    name: 'Bộ Filter ND16/64/256 + CPL + Black Mist 1/4 (Pocket 4 Pro)',
     pricePerDay: '60.000đ/ngày',
-    weeklyCap: 'Tối đa 250.000đ/tuần',
-    note: 'Khuyên dùng khi quay ngoài trời nắng, quay xe hoặc skin-tone mềm mại.',
+    weeklyCap: 'Tối đa 240.000đ/tuần',
+    note: 'Khuyên dùng khi quay ngoài trời nắng, quay xe hoặc skin-tone mềm mại với Pocket 4 Pro.',
   },
   {
     id: 'addon-mounts',
@@ -849,17 +890,17 @@ export const DJI_ADDON_RATES: DjiAddonRate[] = [
   },
   {
     id: 'addon-sd256',
-    name: 'Nâng cấp / Thuê thêm Thẻ nhớ SanDisk V60 256GB',
+    name: 'Thẻ nhớ microSD tốc độ cao (SanDisk V60 256GB / hỗ trợ tới 1TB)',
     pricePerDay: '40.000đ/ngày',
     weeklyCap: 'Tối đa 160.000đ/tuần',
-    note: 'Phù hợp quay 4K 120fps liên tục hoặc chuyến đi không có laptop backup.',
+    note: 'Mở rộng thêm ngoài 103 GB bộ nhớ trong tích hợp khi quay 4K/240fps hoặc chuyến đi dài.',
   },
   {
-    id: 'addon-mic2-second',
-    name: 'Thuê thêm Transmitter DJI Mic 2 thứ 2 (Phỏng vấn 2 người)',
+    id: 'addon-mic-mini2-second',
+    name: 'Thuê thêm DJI Mic Mini 2 Transmitter thứ 2 (Phỏng vấn 2 người)',
     pricePerDay: '80.000đ/ngày',
     weeklyCap: 'Tối đa 350.000đ/tuần',
-    note: 'Kết nối đồng thời 2 mic thu song song 2 kênh riêng biệt.',
+    note: 'Kết nối đồng thời 2 micro DJI Mic Mini 2 thu song song 2 kênh riêng biệt.',
   },
 ];
 
@@ -883,7 +924,7 @@ export const DJI_POLICIES: DjiPolicyItem[] = [
     summary: 'Chọn 1 trong 3 hình thức thế chấp phù hợp nhất khi nhận thiết bị.',
     bullets: [
       'Phương án 1: Giữ CCCD gắn chip bản gốc + cọc tiền mặt/chuyển khoản 2.000.000đ (hoàn trả ngay 100% khi kiểm tra trả máy xong).',
-      'Phương án 2 (Không giữ giấy tờ): Cọc chuyển khoản/tiền mặt tương đương 80% giá trị combo thiết bị (~11.000.000đ).',
+      'Phương án 2 (Không giữ giấy tờ): Cọc chuyển khoản/tiền mặt tương đương 80% giá trị combo thiết bị (~16.000.000đ, tham chiếu theo giá trị bộ Vlog Combo niêm yết 19.999.000đ).',
       'Phương án 3 (Thế chấp tài sản): Gửi tài sản tương đương như Laptop/MacBook/iPad hoặc xe máy chính chủ kèm giấy tờ xe (tùy trường hợp xác minh).',
     ],
     highlight: true,
@@ -895,9 +936,9 @@ export const DJI_POLICIES: DjiPolicyItem[] = [
     badge: 'MINH BẠCH 100%',
     summary: 'Kiểm tra kỹ thuật cùng nhân viên Pocket Media trước khi ký nhận.',
     bullets: [
-      'Test trực tiếp độ mượt gimbal 3 trục, mặt kính lens không trầy xước, màn hình xoay cảm ứng và khả năng thu âm DJI Mic 2.',
-      'Quay video ngắn & chụp ảnh check tình trạng ngoại quan + danh sách phụ kiện đính kèm biên bản bàn giao qua Zalo hai bên.',
-      'Ship hỏa tốc nội thành TP.HCM (Bình Thạnh, Q1, Q3, Phú Nhuận, Thủ Đức...) phí giao chỉ từ 30.000đ – 50.000đ/chiều.',
+      'Test trực tiếp độ mượt gimbal 3 trục, cụm camera kép không trầy xước, màn hình xoay 2.0 inch, đèn Fill Light, tay cầm TELESIN 5000mAh và khả năng thu âm DJI Mic Mini 2 Transmitter.',
+      'Quay video ngắn & chụp ảnh check tình trạng ngoại quan + danh sách đủ 7 món phụ kiện đính kèm biên bản bàn giao qua Zalo hai bên.',
+      'Hỗ trợ giao nhận nhanh tận nơi tại Đồng Nai (Phường Trấn Biên và khu vực lân cận) hoặc nhận trực tiếp tại studio.',
     ],
     iconName: 'shield-check',
   },
@@ -905,9 +946,9 @@ export const DJI_POLICIES: DjiPolicyItem[] = [
     id: 'pol-overtime',
     title: 'Thời gian thuê & Chính sách Trễ giờ',
     badge: 'THOẢI MÁI CHỦ ĐỘNG',
-    summary: 'Tính tròn 24 giờ cho 1 ngày thuê, hỗ trợ linh hoạt nếu báo trước.',
+    summary: 'Tính tròn 24 giờ cho 1 ngày thuê (hoặc đúng khung 6 tiếng cho gói ngắn), hỗ trợ linh hoạt nếu báo trước.',
     bullets: [
-      '1 ngày thuê = 24 giờ kể từ thời điểm bàn giao máy thực tế (Ví dụ nhận 09:00 hôm nay, trả trước 09:00 ngày hôm sau).',
+      'Gói 1 ngày = 24 giờ kể từ thời điểm bàn giao máy thực tế (Ví dụ nhận 09:00 hôm nay, trả trước 09:00 ngày hôm sau); gói 6 tiếng tính tròn 6 giờ sử dụng.',
       'Miễn phí gia hạn tối đa 60 phút nếu thông báo trước qua Zalo/Hotline ít nhất 2 tiếng trước giờ trả.',
       'Trễ từ 1 – 4 giờ tính phụ thu 50.000đ/giờ; trễ quá 4 giờ tính tròn thành 01 ngày thuê tiếp theo (ưu tiên giữ máy nếu không trùng lịch khách kế tiếp).',
     ],
@@ -919,9 +960,9 @@ export const DJI_POLICIES: DjiPolicyItem[] = [
     badge: 'CAM KẾT RÕ RÀNG',
     summary: 'Không sử dụng thiết bị trong môi trường vượt chuẩn kháng nước/va đập.',
     bullets: [
-      'DJI Osmo Pocket 3 KHÔNG chống nước — vui lòng không quay dưới mưa lớn hoặc ngâm nước.',
+      'DJI Osmo Pocket 4 Pro KHÔNG chống nước — vui lòng không quay dưới mưa lớn hoặc ngâm nước.',
       'Nếu phát sinh trầy xước nhẹ ngoài vỏ không ảnh hưởng quang học/gimbal: miễn phí bỏ qua.',
-      'Trường hợp rơi vỡ lens, gãy gimbal, vào nước hoặc mất phụ kiện (lọc gió, nam châm, nắp che, filter...): xử lý theo báo giá linh kiện chính hãng DJI hoặc giá trị phụ kiện niêm yết trên biên bản.',
+      'Trường hợp rơi vỡ cụm lens kép, gãy gimbal, vào nước hoặc mất phụ kiện (Fill Light, DJI Mic Mini 2 Transmitter, Osmo FrameTap, Osmo Mini Tripod, Carrying Bag, TELESIN 5000mAh...): xử lý theo báo giá linh kiện chính hãng DJI hoặc giá trị phụ kiện niêm yết trên biên bản.',
     ],
     iconName: 'alert-triangle',
   },
@@ -930,52 +971,52 @@ export const DJI_POLICIES: DjiPolicyItem[] = [
 export const DJI_FAQS: DjiFaqItem[] = [
   {
     id: 'faq-01',
-    question: 'Mình chưa từng dùng DJI Osmo Pocket 3 có dễ quay không?',
+    question: 'Mình chưa từng dùng DJI Osmo Pocket 4 Pro có dễ quay không?',
     answer:
-      'Rất dễ. Khi nhận máy, kỹ thuật viên Pocket Media sẽ cài sẵn profile màu đẹp (Normal 10-bit hoặc D-Log M), hướng dẫn cách bật chống rung FPV/Tilt Locked và kết nối DJI Mic 2 chỉ mất 3 phút.',
+      'Rất dễ. Khi nhận máy, kỹ thuật viên Pocket Media sẽ cài sẵn profile màu đẹp (Normal 10-bit hoặc 10-bit D-Log 2 / HLG), hướng dẫn bật ActiveTrack 8.0, chuyển nhanh ống góc rộng 20mm và trung-tele 60mm zoom quang 3× cũng như kết nối DJI Mic Mini 2 chỉ mất 3 phút.',
   },
   {
     id: 'faq-02',
-    question: 'Pin Creator Combo quay liên tục được bao lâu?',
+    question: 'Pin Vlog Combo kèm tay cầm TELESIN 5000mAh quay liên tục được bao lâu?',
     answer:
-      'Thân máy quay được khoảng 110–140 phút ở 4K 60fps; gắn thêm Battery Handle (có sẵn trong combo) sẽ tăng lên hơn 3.5 giờ quay liên tục và có thể vừa sạc vừa quay qua cổng USB-C PD.',
+      'Thân máy Osmo Pocket 4P đạt thời lượng pin tới 210 phút (hỗ trợ sạc nhanh 18 phút đạt 80%). Khi gắn thêm tay cầm pin dự phòng TELESIN 5000mAh/5V đi kèm (sạc trực tiếp khi đang quay), bạn có thể tác nghiệp thoải mái cả ngày dài.',
   },
   {
     id: 'faq-03',
-    question: 'Làm sao để chép video từ máy qua iPhone hoặc Android nhanh nhất?',
+    question: 'Lưu trữ 103 GB tích hợp và chép video qua điện thoại / laptop có nhanh không?',
     answer:
-      'Bạn có thể tải ứng dụng DJI Mimo kết nối Wi-Fi trực tiếp để tải clip 4K về điện thoại ngay tại điểm quay, hoặc dùng đầu đọc thẻ nhớ USB-C (tặng kèm) cắm thẳng vào iPhone 15/16, iPad và Laptop.',
+      'Osmo Pocket 4P có sẵn bộ nhớ trong 103 GB (và hỗ trợ thẻ microSD tới 1 TB), rất tiện quay 4K/240fps, 4K/200fps hay quay dọc 3K (9:16) mà không lo thiếu dung lượng. Bạn có thể truyền file tốc độ cao qua USB 3.1 tới 800 MB/s hoặc tải nhanh qua ứng dụng DJI Mimo.',
   },
   {
     id: 'faq-04',
-    question: 'Mình cần thuê gấp trong ngày hoặc giao tận nơi ở TP.HCM thì sao?',
+    question: 'Mình cần thuê gấp trong ngày hoặc giao tận nơi tại Đồng Nai thì sao?',
     answer:
-      'Pocket Media hỗ trợ giữ lịch và giao máy hỏa tốc trong 45–60 phút tại khu vực nội thành TP.HCM (từ 07:30 đến 22:00 hàng ngày). Hãy điền form đặt lịch nhanh bên dưới hoặc nhắn Zalo để kiểm tra máy trống ngay.',
+      'Pocket Media hỗ trợ giữ lịch và giao nhận nhanh trong ngày tại khu vực Đồng Nai (Phường Trấn Biên và khu vực lân cận) từ 07:30 đến 22:00 hàng ngày. Hãy điền form đặt lịch nhanh bên dưới hoặc nhắn Zalo 0931 250 616 để kiểm tra máy trống ngay.',
   },
   {
     id: 'faq-05',
-    question: 'Nếu cần thuê kèm người quay (Camera Operator) bằng DJI Pocket 3 thì chi phí thế nào?',
+    question: 'Nếu cần thuê kèm người quay (Camera Operator) bằng DJI Pocket 4 Pro thì chi phí thế nào?',
     answer:
-      'Bên cạnh cho thuê thiết bị tự quay, Pocket Media có dịch vụ quay nhanh social/event trọn gói kèm cameraman sử dụng Pocket 3 + hậu kỳ TikTok/Reels hoàn chỉnh. Nhắn ghi chú trong form để nhận báo giá combo.',
+      'Bên cạnh cho thuê thiết bị tự quay, Pocket Media có dịch vụ quay nhanh social/event trọn gói kèm cameraman sử dụng DJI Osmo Pocket 4 Pro + hậu kỳ TikTok/Reels hoàn chỉnh. Nhắn ghi chú trong form để nhận báo giá combo.',
   },
 ];
 
 export const DJI_SAMPLE_CLIPS: DjiSampleClip[] = [
   {
     id: 'clip-01',
-    title: 'Quay Event & Streetwear Night Walk — 4K 60fps D-Log M',
-    specLabel: '1-INCH CMOS • LOW LIGHT',
+    title: 'Quay Event & Streetwear Night Walk — 4K/240fps D-Log 2',
+    specLabel: '1" CMOS LOFIC • 17 STOPS',
     poster: reel3Img,
-    posterAlt: 'Khung hình quay đêm 4K bằng DJI Osmo Pocket 3',
+    posterAlt: 'Khung hình quay đêm 4K bằng DJI Osmo Pocket 4 Pro',
     // Thêm file .mp4 <= 15MB vào public/videos/dji-night.mp4 rồi gán '/videos/dji-night.mp4'
     videoUrl: undefined,
   },
   {
     id: 'clip-02',
-    title: 'BTS Gimbal Rig & Slow-Motion 120fps — Pocket Studio',
-    specLabel: '4K 120FPS • ACTIVE TRACK 6.0',
+    title: 'BTS Gimbal Rig & Slow-Motion 240fps — Pocket Studio',
+    specLabel: '4K/240FPS • ACTIVETRACK 8.0',
     poster: reel5Img,
-    posterAlt: 'Hậu trường quay slow-motion với DJI Osmo Pocket 3',
+    posterAlt: 'Hậu trường quay slow-motion với DJI Osmo Pocket 4 Pro',
     // Thêm file .mp4 <= 15MB vào public/videos/dji-bts.mp4 rồi gán '/videos/dji-bts.mp4'
     videoUrl: undefined,
   },
@@ -1004,7 +1045,7 @@ export const ABOUT_STORY: AboutStoryData = {
   lead: 'Cái tên "Pocket Media" bắt nguồn từ một nguyên tắc đơn giản: thay vì doanh nghiệp phải làm việc rời rạc với 4–5 đơn vị cho Logo, Plan Marketing, Team Quay phim và Team Web, mọi thứ được gói gọn đồng bộ tại Pocket Media.',
   paragraphs: [
     'Khi từng mảnh ghép sáng tạo nằm chung dưới một mái nhà, bộ nhận diện thương hiệu không bị đứt gãy khi lên video TikTok, chiến dịch Social ăn khớp từng nhịp với Website chuyển đổi, và ngân sách của doanh nghiệp không bị đội lên bởi chi phí trung gian.',
-    'Không dừng lại ở tư duy chiến lược, Pocket Media sở hữu thế mạnh sản xuất video thực chiến cơ động cao với hệ sinh thái DJI Osmo Pocket 3: triển khai nhanh gọn tại cửa hàng, sự kiện hay phim trường mà vẫn đảm bảo chất lượng khung hình 4K 120fps, chuẩn màu 10-bit và âm thanh sạch chuẩn studio.',
+    'Không dừng lại ở tư duy chiến lược, Pocket Media sở hữu thế mạnh sản xuất video thực chiến cơ động cao với hệ sinh thái DJI Osmo Pocket 4 Pro: triển khai nhanh gọn tại cửa hàng, sự kiện hay phim trường mà vẫn đảm bảo chất lượng khung hình 4K/240fps, chuẩn màu 10-bit D-Log 2 và âm thanh sạch chuẩn studio.',
   ],
   pocketEdgeTitle: 'Thế mạnh Thực chiến cùng DJI Pocket',
   pocketEdgeBody:
@@ -1020,7 +1061,7 @@ export const ABOUT_STORY: AboutStoryData = {
     },
     {
       title: 'Quay dựng Phim & TikTok Viral',
-      detail: 'TVC, Event Recap, chuỗi Reels 9:16 hook 3 giây và dịch vụ thuê DJI Pocket 3.',
+      detail: 'TVC, Event Recap, chuỗi Reels 9:16 hook 3 giây và dịch vụ thuê DJI Pocket 4 Pro.',
     },
     {
       title: 'Website Flagship Chuyển đổi',
@@ -1055,7 +1096,7 @@ export const FOUNDERS: FounderItem[] = [
     name: 'Lê Nguyễn Hoàng Khang',
     role: 'Co-Founder',
     specialty: 'Film Production & Visual Storytelling',
-    bio: 'Chỉ đạo sản xuất hình ảnh, kỹ thuật quay dựng 4K, màu sắc điện ảnh và vận hành hệ thống thiết bị DJI Osmo Pocket 3.',
+    bio: 'Chỉ đạo sản xuất hình ảnh, kỹ thuật quay dựng 4K/240fps, màu sắc điện ảnh 10-bit D-Log 2 và vận hành hệ thống thiết bị DJI Osmo Pocket 4 Pro.',
     image: khangFounderImg,
     imageAlt: 'Chân dung Lê Nguyễn Hoàng Khang — Co-Founder tại Pocket Media',
   },
@@ -1161,14 +1202,14 @@ export const PROCESS_STEPS: ProcessStepItem[] = [
 ];
 
 export const CONTACT_CHANNELS: ContactChannel = {
-  zaloUrl: 'https://zalo.me/0909888686',
+  zaloUrl: 'https://zalo.me/0931250616',
   messengerUrl: 'https://m.me/pocketmedia.vn',
-  hotlineDisplay: '0909 888 686',
-  hotlineTel: 'tel:0909888686',
+  hotlineDisplay: '0931 250 616',
+  hotlineTel: 'tel:0931250616',
   email: 'hello@pocketmedia.vn',
   facebookUrl: 'https://www.facebook.com/pocketmedia.vn',
   tiktokUrl: 'https://www.tiktok.com/@pocketmedia.vn',
-  address: 'Quận Bình Thạnh, TP. Hồ Chí Minh',
+  address: 'Phường Trấn Biên, Thành phố Đồng Nai',
 };
 
 export const FOOTER_DATA: FooterData = {
@@ -1190,7 +1231,7 @@ export const FOOTER_DATA: FooterData = {
       links: [
         { label: 'Giới thiệu Pocket Media', href: '/gioi-thieu' },
         { label: 'Dự án tiêu biểu', href: '/#portfolio' },
-        { label: 'Thuê DJI Osmo Pocket 3', href: '/thue-dji-pocket' },
+        { label: 'Thuê DJI Osmo Pocket 4 Pro', href: '/thue-dji-pocket' },
         { label: 'DJI Pocket Spotlight', href: '/#dji-pocket' },
         { label: 'Quy trình làm việc', href: '/#quy-trinh' },
       ],
@@ -1198,10 +1239,10 @@ export const FOOTER_DATA: FooterData = {
     {
       title: 'Kết nối',
       links: [
-        { label: 'Zalo Tư vấn 24/7', href: 'https://zalo.me/0909888686', external: true },
+        { label: 'Zalo Tư vấn 24/7', href: 'https://zalo.me/0931250616', external: true },
         { label: 'Facebook Fanpage', href: 'https://www.facebook.com/pocketmedia.vn', external: true },
         { label: 'TikTok @pocketmedia.vn', href: 'https://www.tiktok.com/@pocketmedia.vn', external: true },
-        { label: 'Hotline: 0909 888 686', href: 'tel:0909888686' },
+        { label: 'Hotline: 0931 250 616', href: 'tel:0931250616' },
       ],
     },
   ],
